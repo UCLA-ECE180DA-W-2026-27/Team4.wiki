@@ -35,7 +35,9 @@ c is the speed of light, t is the elapsed round trip time, and d is the depth.
 There are two main ways to implement a time-of-flight approach. One is Direct ToF where the total round-trip time of light pulses is measured. Another is indirect time-of-flight where a continous amplitude-modulated light wave is emitted. Depth is then calculated by evaluating the phase shift between the waveform that was transmitted versus the waveform reflected. 
 
 # Applications
-- Autonomous Vehicles and Robotics: Self-driving platforms use stereo cameras and LiDAR/radar to construct depth maps to avoid obstacles and to plan paths.
+- Autonomous Vehicles: Self-driving platforms use stereo cameras and LiDAR/radar to construct depth maps to avoid obstacles and to plan paths.
+- Robotics: Similar to autonomous vehicles, robots require accurate depth maps to interact with the world around them. For example, to grab something a robot needs to clearly distinguish between an object and the background. Robots would use depth maps for navigation (like Figure robots), tasks (like surgery with Intuitive surgery robots), and practically every vision based robot.
+- Terrain Mapping: Satellite imagery like what Google Earth does relies heavily on proper depth sensing. Also, using these maps (for example in aviation contexts) requires knowing accurate depths to avoid obstacles in midair.
 - VR, AR, and XR (spatial computing): Spatial computing headsets use stereo tracking and active depth sensors to generate real-time meshes of physical rooms and to create the magical user experience.
 - Mobile Photography: Phones use depth maps to simulate physical lens apertures by blurring background pixels the further away they are
 
