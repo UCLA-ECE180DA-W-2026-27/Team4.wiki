@@ -21,5 +21,22 @@ Unlike stereo vision systems monocular systems use only one RGB camera. Given th
 
 ## Active Depth Sensing
 
+Unlike passive sensing active methods use their own light on their environment to calculate depth of the surfaces around them.
+
+### Structured Light
+Structured light systems project a known pattern of infrared light (which is invisible to the human eye) across a scene. When the pattern (which could be grids, stripes, or random speckles) lands on ambient surfaces they are distorted. An offset infrared sensor records these distorted patterns and calculates surface depth by comparing its deformed coordinates against a ground truth reference map of a flat surface. This technology is what powers many consumer depth cameras like XBox Kinect or Apple's Face ID.
+
+### Time-of-Flight 
+Another approach is using time-of-flight sensors. This approach determines distance by measuring the round-trip travel time of emitted light. Light is pulsed onto the scene and a special CMOS sensor array records the reflected photos according to the formula:
+d = c*t/2
+
+c is the speed of light, t is the elapsed round trip time, and d is the depth.
+
+There are two main ways to implement a time-of-flight approach. One is Direct ToF where the total round-trip time of light pulses is measured. Another is indirect time-of-flight where a continous amplitude-modulated light wave is emitted. Depth is then calculated by evaluating the phase shift between the waveform that was transmitted versus the waveform reflected. 
+
+# Applications
+- Autonomous Vehicles and Robotics: Self-driving platforms use stereo cameras and LiDAR/radar to construct depth maps to avoid obstacles and to plan paths.
+- VR, AR, and XR (spatial computing): Spatial computing headsets use stereo tracking and active depth sensors to generate real-time meshes of physical rooms and to create the magical user experience.
+- Mobile Photography: Phones use depth maps to simulate physical lens apertures by blurring background pixels the further away they are
 
 
