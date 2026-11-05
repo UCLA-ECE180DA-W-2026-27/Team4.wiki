@@ -97,7 +97,7 @@ While given models offer a guarantee of accurate prior physical knowledge, they 
 
 ## Model-Free vs. Model-Based 
 
-The benefit of having a model is that it grants the ability to predict the future and act accordingly. However, since a perfect model is essentially impossible, model bias is always introduced, which presents difficulties in sim-to-real transfer. Model-free methods are typically more sample efficient, simpler to program, and easier to modify. Model-free RL seems to be favored in terms of humanoid locomotion.
+The benefit of having a model is that it grants the ability to predict the future and act accordingly. However, since a perfect model is essentially impossible, model bias is always introduced, which presents difficulties in sim-to-real transfer. Model-free methods are typically more sample efficient, simpler to program, and easier to modify. Currently, model-free RL seems to be favored in terms of humanoid locomotion.
 
 ## Training Design Choices
 
