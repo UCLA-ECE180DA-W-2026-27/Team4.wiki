@@ -29,7 +29,12 @@ Similarly, applying a dead-zone cutoff for rotational data filters out tiny unin
 <img width="700" height="204" alt="images" src="https://github.com/user-attachments/assets/f76deda6-dbaf-4d34-93ac-68ea7e75d977" />
 _Image showing sensor outputs passing through conditioning blocks to filter out high-frequency environmental noise._
 
-3. In I2C networks with multiple devices, bus lockups can freeze execution loops. Modern embedded implementations integrate hardware timeouts to automatically clear locked lines, ensuring robust, continuous uptime during extended testing sessions. 
+3. In I2C networks with multiple devices, bus lockups can freeze execution loops. Modern embedded implementations integrate hardware timeouts to automatically clear locked lines, ensuring robust, continuous uptime during extended testing sessions.
+ 
+#Gesture-Driven Finite State Machines (FSM) & Command Triggering
+
+Beyond raw spatial coordinate mapping, the telemetry derived from IMU sensors can be structurally classified to trigger dynamic system operations. A powerful architectural example for achieving this on limited resource microcontrollers is the FSM. By modeling distinct motion profiles and tilt orientations as discrete logical states, and edge device can interpret continuous physical gestures into explicit command inputs without relying on heavy host-side computing.
+
 
 # Applications and Future Outlook
 
