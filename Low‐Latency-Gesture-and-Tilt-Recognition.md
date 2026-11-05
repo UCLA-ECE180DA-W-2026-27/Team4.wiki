@@ -15,6 +15,20 @@ Modern gesture and tilt recognition are built upon decades of advancements in mi
 * Wireless Telemetry Layer: Bluetooth modules transceiver bridge the device to host system-like a laptop/mobile device- running python scripts, enabling wireless transmission of processed state changes or raw register streams without the constraints of physical cable connection.
 <img width="700" height="700" alt="HC-05 Bluetooth Module" src="https://github.com/user-attachments/assets/8f153655-ec37-4c79-96f1-0c5d5bcebea1" />
 
+# Core Mechanics & On-Device Filtering
+
+One main challenge in working with raw MEMS censoring data is mitigating physical noise and environmental jitter. Micro-vibrations, electrical noise on Inter-Integrated Circuit (I2C) bus, and small hand tremors can easily affect raw accelerometer and gyroscope readings. This would lead to false triggers and or coordinate drift. To achieve low-latency recognition, the firmware must implement targeted on-device filtering techniques directly at the microcontroller layer:
+
+1.  Instead of relying on blocking delays or generic abstraction libraries, low-level register configuration allows developers to optimize data rates and measurement ranges explicitly. For example, configuring LSM6DSL’s control registers to operate at a high frequency ( ex. 416 Hz) Output Data Rate ( ODR) with a +- 2g accelerometer scale and 250 dps gyroscope scale will ensure high temporal resolution necessary for capturing sudden gesture spikes.
+
+
+2. To prevent minor background noise or unintentional small hand movements, software pipelines introduce dynamic thresholds and dead zones. For tilt recognition, raw X-axis or Y-axis gravitational components are evaluated against specific numerical boundaries:
+		If |X_raw| > Threshold -> Trigger Gesture State
+Similarly, applying a dead-zone cutoff for rotational data filters out tiny unintentional angular shifts while preserving crisp, deliberate turning gestures.
+
+
+3. In I2C networks with multiple devices, bus lockups can freeze execution loops. Modern embedded implementations integrate hardware timeouts to automatically clear locked lines, ensuring robust, continuous uptime during extended testing sessions. 
+
 # Applications and Future Outlook
 
 Low-Latency Gesture and Tilt Recognition architectures unlock a wide range of practical implementations. Processing spatial orientation and motion at the edge allows instantaneous human-machine interfaces. For example, compact motion and tilt sensors form the key structure of modern smartwatches, fitness bands, and virtual relativity controllers. They allow touchless menu navigation, wrist gesture shortcuts, and spatial tacking without decreasing the device's battery. In medical settings, touchless gesture and tilt controls allow for the interaction of digital displays and scroll through information/schematics without touching commonly contaminated surfaces. 
