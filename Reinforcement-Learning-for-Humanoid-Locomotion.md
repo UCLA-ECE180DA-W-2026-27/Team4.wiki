@@ -111,7 +111,7 @@ One way that we can improve training is by understanding what the robot should b
 
 Another issue that often needs to be remedied in RL is the reality gap between the simulation and the real-world. While a simulation can be close at depicting reality, it is still an approximation of both the robot and the environment. A humanoid who can walk successfully in the simulation might not be able to walk across certain surfaces or terrain; it might not even be able to walk in the real-world counterpart due to the differences and noise between simulation and the physical world.
 
-One common method is domain randomization, where we randomize the physical characteristics of the robot or the environment, such as sensor noise, environmental alterations, and contact forces. With the humanoid train to adapt to random perturbations, the humanoid will be more reliable when it encounters the uncertainty that it will experience in the real world.
+One common method is domain randomization, where we randomize the physical characteristics of the robot or the environment, such as sensor noise, environmental alterations, and contact forces. With the humanoid trained to adapt to random perturbations, the humanoid will be more reliable when it encounters the uncertainty that it will experience in the real world.
 
 Another method is system identification, where we seek to create a fine-tuned model of a dynamic system based on how the system performs in reality. For example, this could be learning an actuator model. This can be useful because many modeling mismatches emerge from the actuator model. This is often because a motor can produce a commanded torque immediately in simulation, but a real motor has a delay and does not produce a perfect torque.
 
