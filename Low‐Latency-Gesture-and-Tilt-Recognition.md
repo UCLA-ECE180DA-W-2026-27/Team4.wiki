@@ -23,7 +23,7 @@ One main challenge in working with raw MEMS censoring data is mitigating physica
 
 
 2. To prevent minor background noise or unintentional small hand movements, software pipelines introduce dynamic thresholds and dead zones. For tilt recognition, raw X-axis or Y-axis gravitational components are evaluated against specific numerical boundaries:
-		If |X_raw| > Threshold -> Trigger Gesture State
+##            If |X_raw| > Threshold -> Trigger Gesture State
 Similarly, applying a dead-zone cutoff for rotational data filters out tiny unintentional angular shifts while preserving crisp, deliberate turning gestures.
 
 
