@@ -10,9 +10,9 @@ Modern gesture and tilt recognition are built upon decades of advancements in mi
  <img width="700" height="700" alt="ozzmaker-berryimu-v3-ozzmaker-ozz-005-23283476529347_700x" src="https://github.com/user-attachments/assets/4f4e7a73-d715-49a7-aec6-3ab8ee70d15e" />
 
 * Microcontroller Unit ( MCU) : An Arduino-compatible board acts as the edge processing node: managing register configurations, polling sensor data at high frequencies, and executing initial state-machine logic locally. 
-<img width="850" height="850" alt="arduino-uno-board-tutorial-beginners2" src="https://github.com/user-attachments/assets/350b37a0-d1e3-43f6-b69a-fc54c2cb35d9" />
+<img width="700" height="700" alt="arduino-uno-board-tutorial-beginners2" src="https://github.com/user-attachments/assets/350b37a0-d1e3-43f6-b69a-fc54c2cb35d9" />
 
 * Wireless Telemetry Layer: Bluetooth modules transceiver bridge the device to host system-like a laptop/mobile device- running python scripts, enabling wireless transmission of processed state changes or raw register streams without the constraints of physical cable connection.
-<img width="1200" height="900" alt="HC-05 Bluetooth Module" src="https://github.com/user-attachments/assets/8f153655-ec37-4c79-96f1-0c5d5bcebea1" />
+<img width="700" height="700" alt="HC-05 Bluetooth Module" src="https://github.com/user-attachments/assets/8f153655-ec37-4c79-96f1-0c5d5bcebea1" />
 
 
