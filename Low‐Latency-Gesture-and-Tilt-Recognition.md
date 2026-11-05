@@ -6,9 +6,13 @@ Low-Latency Gesture and Tilt Recognition represents an important era for edge co
 
 Modern gesture and tilt recognition are built upon decades of advancements in micro-electro-mechanical systems (MEMS) and low-power microcontroller architecture. Historically, processing raw inertial data required excess computation time and for it to be wired. As time went on however, the modern increase of compact,highly integrated sensors has mass produced hardware prototyping. The hardware topology of this motion tracking is as follows:
 
-* Sensor Layer: high precision IMU’s like STMicroelectronics LSM6DSL, combine 3-axis accelerometer and a 3 axis gyroscope into a single silicon package. These sensors communicate over high-speed serial protocols like SPI, which provide continuous telemetry regarding linear acceleration and angular velocity. <img width="700" height="700" alt="ozzmaker-berryimu-v3-ozzmaker-ozz-005-23283476529347_700x" src="https://github.com/user-attachments/assets/4f4e7a73-d715-49a7-aec6-3ab8ee70d15e" />
+* Sensor Layer: high precision IMU’s like STMicroelectronics LSM6DSL, combine 3-axis accelerometer and a 3 axis gyroscope into a single silicon package. These sensors communicate over high-speed serial protocols like SPI, which provide continuous telemetry regarding linear acceleration and angular velocity.
+ <img width="700" height="700" alt="ozzmaker-berryimu-v3-ozzmaker-ozz-005-23283476529347_700x" src="https://github.com/user-attachments/assets/4f4e7a73-d715-49a7-aec6-3ab8ee70d15e" />
+
 * Microcontroller Unit ( MCU) : An Arduino-compatible board acts as the edge processing node: managing register configurations, polling sensor data at high frequencies, and executing initial state-machine logic locally. 
+<img width="1100" height="850" alt="arduino-uno-board-tutorial-beginners2" src="https://github.com/user-attachments/assets/350b37a0-d1e3-43f6-b69a-fc54c2cb35d9" />
 
 * Wireless Telemetry Layer: Bluetooth modules transceiver bridge the device to host system-like a laptop/mobile device- running python scripts, enabling wireless transmission of processed state changes or raw register streams without the constraints of physical cable connection.
- 
+<img width="1200" height="900" alt="HC-05 Bluetooth Module" src="https://github.com/user-attachments/assets/8f153655-ec37-4c79-96f1-0c5d5bcebea1" />
+
 
