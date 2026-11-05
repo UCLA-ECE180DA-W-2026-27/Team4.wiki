@@ -91,7 +91,7 @@ A notable example of an architecture that is provided a model is teacher-student
 
 The basic idea of learning the model is that we generate synthetic environment data to increase the size of the training set. In effect, the model gains experiences without having to perform a rollout. And this synthetic data can be used in tandem with non-synthetic data or be the sole source of experiences.
 
-### Given vs. Learned Models
+### Provided vs. Learned Models
 
 While given models offer a guarantee of accurate prior physical knowledge, they come at the cost of missing dynamical properties of the environment that learned models can acquire from data. However, learned models have model bias and can cause the accumulation of errors. Lastly, learned models can be more sample-efficient given that they have synthetic data.
 
