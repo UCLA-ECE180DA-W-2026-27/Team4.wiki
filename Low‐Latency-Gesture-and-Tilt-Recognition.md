@@ -18,9 +18,10 @@ Modern gesture and tilt recognition are built upon decades of advancements in mi
 # Applications and Future Outlook
 
 Low-Latency Gesture and Tilt Recognition architectures unlock a wide range of practical implementations. Processing spatial orientation and motion at the edge allows instantaneous human-machine interfaces. For example, compact motion and tilt sensors form the key structure of modern smartwatches, fitness bands, and virtual relativity controllers. They allow touchless menu navigation, wrist gesture shortcuts, and spatial tacking without decreasing the device's battery. In medical settings, touchless gesture and tilt controls allow for the interaction of digital displays and scroll through information/schematics without touching commonly contaminated surfaces. 
-	As hardware and algorithmic frameworks become more efficient and effective, the future of gesture and tilt recognition points to deeper intelligence, higher precision, and seamless muli-modal integration.	
-Integration of lightweight machine learning models directly onto microcontrollers ( TinyML) is replacing strict threshold-based logic with dynamic pattern recognition. Future devices will potentially be capable of recognizing complex, nuanced gesture libraries locally without sending sensitive telemetry to cloud servers
-Instead of using MEMs IMUs, the future spatial tracking aspect will increasingly combine inertial data with complementary technologies ( like ambient light sensors, low-power radar) to eliminate integration drift.
-Adoption of event-driven sensors, and neuron-like processors in order to work towards maintenance-free smart devices. These systems would only consume power when motion changes occur, allowing for autonomous, energy harvesting wearables that can operate indefinitely on ambient kinetic or solar energy. 
+
+As hardware and algorithmic frameworks become more efficient and effective, the future of gesture and tilt recognition points to deeper intelligence, higher precision, and seamless muli-modal integration.	
+* Integration of lightweight machine learning models directly onto microcontrollers ( TinyML) is replacing strict threshold-based logic with dynamic pattern recognition. Future devices will potentially be capable of recognizing complex, nuanced gesture libraries locally without sending sensitive telemetry to cloud servers
+* Instead of using MEMs IMUs, the future spatial tracking aspect will increasingly combine inertial data with complementary technologies ( like ambient light sensors, low-power radar) to eliminate integration drift.
+* Adoption of event-driven sensors, and neuron-like processors in order to work towards maintenance-free smart devices. These systems would only consume power when motion changes occur, allowing for autonomous, energy harvesting wearables that can operate indefinitely on ambient kinetic or solar energy. 
 
 
