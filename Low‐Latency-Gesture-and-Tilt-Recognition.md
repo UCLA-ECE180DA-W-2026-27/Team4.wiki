@@ -1,1 +1,7 @@
-# wip
+# Introduction
+
+Low-Latency Gesture and Tilt Recognition represents an important era for edge computing and embedded systems. As wearable devices and IoT( networks of embedded physical objects that connect to the internet and exchange data) become more prevalent, the need to process motion, orientation and gesture data locally is crucial so real-time responsiveness can be achieved. This on-device sensor processor is more efficient because it processes directly on a microcontroller, instead of offloading to a host CPU/ cloud server because of its lower latency, cost, and reliability. This technical article explores the architecture, implementation, and practical application of on-device sensor processing. Specifically focusing on utilizing Inertial Measurement Units (IMUs) like the LSM6DSL paired with an Arduino microcontroller and Bluetooth wireless telemetry. Implementing edge filtering techniques, dead-zone management, and Pedestrian Dead Reckoning (PDR) allows for low-powered, but highly responsive, systems that are capable of tracking spatial coordinates, recognizing tilts, and mapping indoor environments in real time. 
+
+# Background & Hardware Architecture
+
+Modern gesture and tilt recognition are built upon decades of advancements in micro-electro-mechanical systems (MEMS) and low-power microcontroller architecture. Historically, processing raw inertial data required excess computation time and for it to be wired. As time went on however, the modern increase of compact,highly integrated sensors has mass produced hardware prototyping.
