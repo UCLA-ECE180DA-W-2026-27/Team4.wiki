@@ -143,7 +143,7 @@ Not only do humanoid robots need to be high-performing, they need to be safe, es
 
 # Conclusion 
 
-Reinforcement learning is a power tool in the repertoire of robotics engineers. The methodologies and technologies that gave bipedal robots the ability to navigate the world have grown tremendously from reactive classical controllers, real-time predictive control, advances in machine learning and computer processors, and reinforcement learning. Our discussion of the applications and formulations of RL and considerations to generate an effective RL policy is by no means comprehensive, but hopefully can provide a valuable perspective on the state of RL in the present day and what to look forward to in the future development of safe, efficient, and practical humanoid systems.
+Reinforcement learning is a power tool in the repertoire of robotics engineers. The methodologies and technologies that gave bipedal robots the ability to navigate the world have grown tremendously from reactive classical controllers, real-time predictive control, advances in machine learning and computer processors, and reinforcement learning. Our discussion of RL is by no means comprehensive, but hopefully can provide a valuable perspective on the state of RL in the present day and what to look forward to in the future development of safe, efficient, and practical humanoid systems.
 
 # References
 1. https://www.scientificamerican.com/article/a-humanoid-robot-beat-the-human-half-marathon-record-at-a-beijing-race-but-what-did-it-actually-prove/
