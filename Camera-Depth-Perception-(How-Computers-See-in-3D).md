@@ -13,7 +13,7 @@ The three stage pipeline is as follows:
 2. Disparity Estimation: The system matches identical features in the left and right image. The shift in horizontal pixels between the two views is the disparity ($d = x_L - x_R$).
 3. Triangulation: Finally, using similar triangles made up of the optical centers, image planes, and target point, depth (Z) is computed from the camera's focal length(f), baseline (*b*), and measured disparity (*d*, in pixels).
 
-$$Z = \frac{f \cdot b}{d} 
+$$Z = \frac{f \cdot b}{d}$$
 
 
 
