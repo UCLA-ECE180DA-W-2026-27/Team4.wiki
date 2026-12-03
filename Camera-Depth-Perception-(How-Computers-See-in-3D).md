@@ -54,6 +54,19 @@ There are two main ways to implement a time-of-flight approach [2].
 - One is Direct ToF where the total round-trip time of light pulses is measured. For example, an ultra-short nanosecond laser pulse is emitted and uses Single-Photon Avalanche Diodes (SPADs) coupled with high-precision Time-to-Digital Converters (TDCs) to directly timestamp photon arrivals. dToF is great at measuring at long ranges (up to hundreds of meters) and does well to resist the effects of ambient sunlight. 
 - Another is indirect time-of-flight where a continuous amplitude-modulated light wave is emitted. Depth is then calculated by evaluating the phase shift between the waveform that was transmitted versus the waveform reflected. For example, a continuous, amplitude-modulated infrared sine wave at modulation frequency $f$ = 50 MHz (typically the frequency is in the 20-100 MHz range). Instead of timing individual photons like with dToF each pixel integrates incoming charge across multiple shutter windows to measure the phase delay ($\Delta \phi$, in radians)  between the transmitted and reflected waves. The depth is then given by $d = \frac{c \cdot \Delta \phi}{4 \pi f}$ [2].
 
+Table I summarizes the operating ranges, ambient light sensitivity, and primary trade-offs across passive and active camera depth sensing modalities.
+
+| Sensing Modality | Mechanism | Typical Range | Ambient Light Sensitivity | Primary Limitation |
+| :--- | :--- | :--- | :--- | :--- |
+| **Passive Stereo** | Two RGB cameras + triangulation | $0.5\text{ m} \text{–} 30\text{ m}$ | Low (requires ambient light) | Struggles on textureless walls; $\Delta Z \propto Z^2$ |
+| **Monocular DL** | Single RGB + CNN/ViT inference | $0.5\text{ m} \text{–} 100\text{ m}$ | Low (requires ambient light) | Scale drift on unseen object classes |
+| **Structured Light** | Coded IR dot/stripe pattern distortion | $0.2\text{ m} \text{–} 5\text{ m}$ | High (washed out by sunlight) | Short range; outdoor interference |
+| **Direct ToF (dToF)** | Pulsed laser + SPAD photon timing | $0.5\text{ m} \text{–} 250\text{ m}$ | Low (narrow-band IR filters) | Higher hardware cost; lower spatial resolution |
+| **Indirect ToF (iToF)** | Continuous modulated IR phase shift | $0.2\text{ m} \text{–} 10\text{ m}$ | Moderate | Multi-path interference in corners |
+
+*Table I: Comparison of primary camera depth sensing modalities across operating range, environmental robustness, and architectural trade-offs.*
+
+
 # Post-Processing and 3D Scene Reasoning
 Getting the raw depth measurements is only the first stage in actually getting computers to "see" depth. Raw depth frames often have sensor noise. For example, "flying pixels" along sharp object boundaries, multi-path reflections, and missing values (NaN or 0) on dark surfaces. Before using the data to reason about the environment the data collected needs to be filtered and converted into structured 3D representations as illustrated in Figure 2.
 
