@@ -54,8 +54,8 @@ Getting the raw depth measurements is only the first stage in actually getting c
 
 $$X = \frac{(u - c_x) \cdot Z}{f_x}, \quad Y = \frac{(v - c_y) \cdot Z}{f_y}$$
 
-The transformation results in an unordered set of N points stored as an $N \times 3$ coordinate array [4]. 
-- Voxel grids and Triangle Meshes: To enable fast collision checking and convolutional processing, point clouds are often "quantized" into regular 3D grids (voxels, basically a 3D version of a pixel) or connected into triangle meshes that model continuous object surfaces.
+The transformation results in an unordered set of $N$ points stored as an $N \times 3$ coordinate array [4]. 
+- **Voxel grids and Triangle Meshes**: To enable fast collision checking and convolutional processing, point clouds are often "quantized" into regular 3D grids (voxels, basically a 3D version of a pixel) or connected into triangle meshes that model continuous object surfaces.
 
 ## Filtering and Downstream Spatial Reasoning
 - **Edge-preserving filtering and depth completion**: Algorithms apply filters to smooth depth noise across flat surfaces without blurring sharp discontinuities at object edges. Missing holes caused by shiny surfaces are usually filled with neural depth-completion networks.
