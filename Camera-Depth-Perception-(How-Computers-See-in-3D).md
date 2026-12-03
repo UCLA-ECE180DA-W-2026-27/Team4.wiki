@@ -11,7 +11,7 @@ The three stage pipeline is as follows:
 
 1. Epipolar Rectification: Images captured by the camera sensor are aligned horizontally so corresponding pixels across both sensors lie on the same horizontal line ($y_L = y_R$).
 2. Disparity Estimation: The system matches identical features in the left and right image. The shift in horizontal pixels between the two views is the disparity ($d = x_L - x_R$).
-3. Triangulation: Finally, using similar triangles made up of the optical centers, image planes, and target point, depth ($Z$) is computed from the camera's focal length ($f$), baseline ($b$), and measured disparity ($d$, in pixels).
+3. Triangulation: Finally, using similar triangles made up of the optical centers, image planes, and target point, depth ($Z$) is computed from the camera's focal length ($f$), baseline ($b$), and measured disparity ($d$, in pixels) as in Figure 1.
 
 $$Z = \frac{f \cdot b}{d}$$
 
@@ -19,7 +19,8 @@ From the formula it can be noticed that disparity($d$) is inversely proportional
 
 One key limitation of stereo vision is that it struggles in textureless or uniform environments (like blank walls) because it is difficult to find distinct features to match between images.
 
-https://github.com/user-attachments/assets/0e9506e3-37d0-466e-ba4d-aa0fcc38e46c
+![image](https://github.com/user-attachments/assets/0e9506e3-37d0-466e-ba4d-aa0fcc38e46c) <br>
+*Figure 1*
 
 **Worked Example:** Consider a calibrated stereo camera rig with a baseline $b = 0.12\text{ m}$ (120 mm) and a focal length $f = 700\text{ pixels}$. If a pedestrian's jacket produces a horizontal shift of $d = 35\text{ pixels}$ between the left and right rectified images, their distance from the camera is:
 
@@ -54,7 +55,9 @@ There are two main ways to implement a time-of-flight approach [2].
 - Another is indirect time-of-flight where a continuous amplitude-modulated light wave is emitted. Depth is then calculated by evaluating the phase shift between the waveform that was transmitted versus the waveform reflected. For example, a continuous, amplitude-modulated infrared sine wave at modulation frequency $f$ = 50 MHz (typically the frequency is in the 20-100 MHz range). Instead of timing individual photons like with dToF each pixel integrates incoming charge across multiple shutter windows to measure the phase delay ($\Delta \phi$, in radians)  between the transmitted and reflected waves. The depth is then given by $d = \frac{c \cdot \Delta \phi}{4 \pi f}$ [2].
 
 # Post-Processing and 3D Scene Reasoning
-Getting the raw depth measurements is only the first stage in actually getting computers to "see" depth. Raw depth frames often have sensor noise. For example, "flying pixels" along sharp object boundaries, multi-path reflections, and missing values (NaN or 0) on dark surfaces. Before using the data to reason about the environment the data collected needs to be filtered and converted into structured 3D representations.
+Getting the raw depth measurements is only the first stage in actually getting computers to "see" depth. Raw depth frames often have sensor noise. For example, "flying pixels" along sharp object boundaries, multi-path reflections, and missing values (NaN or 0) on dark surfaces. Before using the data to reason about the environment the data collected needs to be filtered and converted into structured 3D representations as illustrated in Figure 2.
+
+![image](https://github.com/user-attachments/assets/72a4b097-a5be-43df-98c2-1a3ee7a13abc) <br>*Figure 2*
 
 ##  Data Representations: How Computers Store 3D Data
 - **Depth Maps ($H \times W$ Tensors)**: At the lowest level, depth is stored as a 2D single-channel matrix (or PyTorch tensor) of shape $(H, W)$. Each pixel $(u, v)$ holds a 32-bit floating-point distance $Z$ in meters or a 16-bit unsigned integer in millimeters. Combining this channel with color produces a 4-channel RGB-D tensor of shape $(H, W, 4)$.
