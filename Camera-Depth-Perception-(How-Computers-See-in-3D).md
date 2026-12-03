@@ -53,8 +53,8 @@ There are two main ways to implement a time-of-flight approach [2].
 Getting the raw depth measurements is only the first stage in actually getting computers to "see" depth. Raw depth frames often have sensor noise. For example, "flying pixels" along sharp object boundaries, multi-path reflections, and missing values (NaN or 0) on dark surfaces. Before using the data to reason about the environment the data collected needs to be filtered and converted into structured 3D representations.
 
 ##  1. Data Representations: How Computers Store 3D Data
-- Depth Maps ($H \times W$ Tensors): At the lowest level, depth is stored as a 2D single-channel matrix (or PyTorch tensor) of shape $(H, W)$. Each pixel $(u, v)$ holds a 32-bit floating-point distance $Z$ in meters or a 16-bit unsigned integer in millimeters. Combining this channel with color produces a 4-channel RGB-D tensor of shape $(H, W, 4)$.
-- Point Clouds ($N \times 3$ Arrays): 2D depth grids distort true 3D Euclidean distances due to perspective foreshortening. As a result, algorithms back-project each valid pixel $(u, v, Z)$ into 3D camera coordinates $(X, Y, Z)$ using the camera's intrinsic parameters. The intrinsic parameters are focal lengths $(f_x, f_y)$ and optical principal point $(c_x, c_y)$:
+- **Depth Maps ($H \times W$ Tensors)**: At the lowest level, depth is stored as a 2D single-channel matrix (or PyTorch tensor) of shape $(H, W)$. Each pixel $(u, v)$ holds a 32-bit floating-point distance $Z$ in meters or a 16-bit unsigned integer in millimeters. Combining this channel with color produces a 4-channel RGB-D tensor of shape $(H, W, 4)$.
+- **Point Clouds ($N \times 3$ Arrays)**: 2D depth grids distort true 3D Euclidean distances due to perspective foreshortening. As a result, algorithms back-project each valid pixel $(u, v, Z)$ into 3D camera coordinates $(X, Y, Z)$ using the camera's intrinsic parameters. The intrinsic parameters are focal lengths $(f_x, f_y)$ and optical principal point $(c_x, c_y)$:
 
 $$X = \frac{(u - c_x) \cdot Z}{f_x}, \quad Y = \frac{(v - c_y) \cdot Z}{f_y}$$
 
@@ -62,9 +62,9 @@ The transformation results in an unordered set of N points stored as an $N \time
 - Voxel grids and Triangle Meshes: To enable fast collision checking and convolutional processing, point clouds are often "quantized" into regular 3D grids (voxels, basically a 3D version of a pixel) or connected into triangle meshes that model continuous object surfaces.
 
 ## 2. Filtering and Downstream Spatial Reasoning
-- Edge-preserving filtering and depth completion: Algorithms apply filters to smooth depth noise across flat surfaces without blurring sharp discontinuities at object edges. Missing holes caused by shiny surfaces are usually filled with neural depth-completion networks.
-- 3D segmentation and grasp planning: Deep architectures like PointNet process point clouds and voxel grids directly to segment individual objects from supporting planes (like isolating a coffee mug from a table) [4].
-- Simultaneous localization and mapping (SLAM): Mobile robots can track their own trajectory in real time by aligning consecutive point clouds frame by frame using **Iterative Closest Point (ICP)** registration while fusing measurements into a cohesive 3D map [5].
+- **Edge-preserving filtering and depth completion**: Algorithms apply filters to smooth depth noise across flat surfaces without blurring sharp discontinuities at object edges. Missing holes caused by shiny surfaces are usually filled with neural depth-completion networks.
+- **3D segmentation and grasp planning**: Deep architectures like PointNet process point clouds and voxel grids directly to segment individual objects from supporting planes (like isolating a coffee mug from a table) [4].
+- **Simultaneous localization and mapping (SLAM)**: Mobile robots can track their own trajectory in real time by aligning consecutive point clouds frame by frame using **Iterative Closest Point (ICP)** registration while fusing measurements into a cohesive 3D map [5].
 
 
 # Applications
