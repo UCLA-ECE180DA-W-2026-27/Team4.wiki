@@ -11,7 +11,7 @@ The three stage pipeline is as follows:
 
 1. Epipolar Rectification: Images captured by the camera sensor are aligned horizontally so corresponding pixels across both sensors lie on the same horizontal line ($y_L = y_R$).
 2. Disparity Estimation: The system matches identical features in the left and right image. The shift in horizontal pixels between the two views is the disparity ($d = x_L - x_R$).
-3. Triangulation: Finally, using similar triangles made up of the optical centers, image planes, and target point, depth ($Z$) is computed from the camera's focal length ($f$), baseline ($b$), and measured disparity ($d$, in pixels) as in Figure 1.
+3. Triangulation: Finally, using similar triangles made up of the optical centers, image planes, and target point, depth ($Z$) is computed from the camera's focal length ($f$), baseline ($b$), and measured disparity ($d$, in pixels) as in Fig. 1.
 
 $$Z = \frac{f \cdot b}{d}$$
 
@@ -68,7 +68,7 @@ Table I summarizes the operating ranges, ambient light sensitivity, and primary 
 
 
 # Post-Processing and 3D Scene Reasoning
-Getting the raw depth measurements is only the first stage in actually getting computers to "see" depth. Raw depth frames often have sensor noise. For example, "flying pixels" along sharp object boundaries, multi-path reflections, and missing values (NaN or 0) on dark surfaces. Before using the data to reason about the environment the data collected needs to be filtered and converted into structured 3D representations as illustrated in Figure 2.
+Getting the raw depth measurements is only the first stage in actually getting computers to "see" depth. Raw depth frames often have sensor noise. For example, "flying pixels" along sharp object boundaries, multi-path reflections, and missing values (NaN or 0) on dark surfaces. Before using the data to reason about the environment the data collected needs to be filtered and converted into structured 3D representations as illustrated in Fig. 2.
 
 ![image](https://github.com/user-attachments/assets/72a4b097-a5be-43df-98c2-1a3ee7a13abc)<br>
 *Fig. 2: 3D perception pipeline converting an RGB image into a 2D depth map tensor and a back-projected 3D point cloud.*
