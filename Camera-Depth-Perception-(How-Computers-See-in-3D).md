@@ -33,19 +33,19 @@ Instead of solving projective geometry these neural networks infer depth by comb
 
 # Active Depth Sensing
 
-Unlike passive sensing active methods use their own light on their environment to calculate depth of the surfaces around them. They commonly use infrared (IR) light and measure the reflected signal[2].
+Unlike passive sensing active methods use their own light on their environment to calculate depth of the surfaces around them. They commonly use infrared (IR) light and measure the reflected signal [2].
 
 ### Structured Light
 Structured light systems project a known pattern of infrared light (which is invisible to the human eye) across a scene. Typically this light is sent at 850 nm or 940 nm. When the pattern (which could be grids, stripes, or random speckles) lands on ambient surfaces, they are distorted. An offset infrared sensor records these distorted patterns and calculates surface depth by comparing its deformed coordinates against a ground truth reference map of a flat surface. This technology is what powers many consumer depth cameras like Xbox Kinect or Apple's Face ID.
 
 ### Time-of-Flight 
-Another approach is using time-of-flight sensors. This approach determines distance by measuring the round-trip travel time of emitted light[2]. Light is pulsed onto the scene and a special CMOS sensor array records the reflected photons according to the formula: 
+Another approach is using time-of-flight sensors. This approach determines distance by measuring the round-trip travel time of emitted light [2]. Light is pulsed onto the scene and a special CMOS sensor array records the reflected photons according to the formula: 
 
 $$d = \frac{c \cdot t}{2}$$
 
 In this formula $c$ is the speed of light, $t$ is the elapsed round trip time, and $d$ is the surface depth.
 
-There are two main ways to implement a time-of-flight approach[2]. 
+There are two main ways to implement a time-of-flight approach [2]. 
 - One is Direct ToF where the total round-trip time of light pulses is measured. For example, an ultra-short nanosecond laser pulse is emitted and uses Single-Photon Avalanche Diodes (SPADs) coupled with high-precision Time-to-Digital Converters (TDCs) to directly timestamp photon arrivals. dToF is great at measuring at long ranges (up to hundreds of meters) and does well to resist the effects of ambient sunlight. 
 - Another is indirect time-of-flight where a continuous amplitude-modulated light wave is emitted. Depth is then calculated by evaluating the phase shift between the waveform that was transmitted versus the waveform reflected. For example, a continuous, amplitude-modulated infrared sine wave at modulation frequency *f* = 50 MHz (typically the frequency is in the 20-100 MHz range). Instead of timing individual photons like with dToF each pixel integrates incoming charge across multiple shutter windows to measure the phase delay ($\Delta \phi$, in radians)  between the transmitted and reflected waves. The depth is then given by $d = \frac{c \cdot \Delta \phi}{4 \pi f}$ [2].
 
@@ -63,7 +63,7 @@ The transformation results in an unordered set of N points stored as an $N \time
 
 ## 2. Filtering and Downstream Spatial Reasoning
 - Edge-preserving filtering and depth completion: Algorithms apply filters to smooth depth noise across flat surfaces without blurring sharp discontinuities at object edges. Missing holes caused by shiny surfaces are usually filled with neural depth-completion networks.
-- 3D segmentation and grasp planning: Deep architectures like PointNet process point clouds and voxel grids directly to segment individual objects from supporting planes (like isolating a coffee mug from a table)[4].
+- 3D segmentation and grasp planning: Deep architectures like PointNet process point clouds and voxel grids directly to segment individual objects from supporting planes (like isolating a coffee mug from a table) [4].
 - Simultaneous localization and mapping (SLAM): Mobile robots can track their own trajectory in real time by aligning consecutive point clouds frame by frame using **Iterative Closest Point (ICP)** registration while fusing measurements into a cohesive 3D map [5].
 
 
