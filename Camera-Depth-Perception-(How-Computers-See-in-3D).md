@@ -4,7 +4,7 @@ Camera depth perception (a vital part of range imaging and 3D computer vision) i
 # Passive Depth Sensing
 Depth sensing can be done passively, which means that the camera relies only on ambient light without projecting any light itself on the scene. Because passive systems do not emit any light they consume a negligible amount of power. They also avoid mutual interference, an issue that comes up when multiple sensors operate in the same space.
 
-### Stereo Vision
+## Stereo Vision
 One method of passive sensing is stereo vision. Stereo vision tries to mimic human binocular vision. Specifically, stereo vision aims to capture a scene with two synchronized cameras separated by a fixed distance, *b*. By measuring the horizontal shift of the scene between the left and right cameras the system reconstructs 3D geometry. 
 
 The three stage pipeline is as follows:
@@ -22,7 +22,7 @@ From the formula it can be noticed that disparity(d) is inversely proportional t
 
 One key limitation of stereo vision is that it struggles in textureless or uniform environments (like blank walls) because it is difficult to find distinct features to match between images.
 
-### Monocular Depth Estimation
+## Monocular Depth Estimation
 Unlike stereo vision systems monocular systems use only one RGB camera. Given the absence of a second camera the resulting 2D projection can be reached from an infinite number of object sizes and depths. There is no clean mathematical way to figure out the depth. Modern single camera systems use convolutional neural networks (CNNs) and vision transformers (ViTs) which are trained on large 3D datasets to infer depth through context (such as KITTI and NYU Depth V2) [3]. 
 
 Instead of solving projective geometry these neural networks infer depth by combining semantic priors with monocular cues:
@@ -35,10 +35,10 @@ Instead of solving projective geometry these neural networks infer depth by comb
 
 Unlike passive sensing active methods use their own light on their environment to calculate depth of the surfaces around them. They commonly use infrared (IR) light and measure the reflected signal [2].
 
-### Structured Light
+## Structured Light
 Structured light systems project a known pattern of infrared light (which is invisible to the human eye) across a scene. Typically this light is sent at 850 nm or 940 nm. When the pattern (which could be grids, stripes, or random speckles) lands on ambient surfaces, they are distorted. An offset infrared sensor records these distorted patterns and calculates surface depth by comparing its deformed coordinates against a ground truth reference map of a flat surface. This technology is what powers many consumer depth cameras like Xbox Kinect or Apple's Face ID.
 
-### Time-of-Flight 
+## Time-of-Flight 
 Another approach is using time-of-flight sensors. This approach determines distance by measuring the round-trip travel time of emitted light [2]. Light is pulsed onto the scene and a special CMOS sensor array records the reflected photons according to the formula: 
 
 $$d = \frac{c \cdot t}{2}$$
