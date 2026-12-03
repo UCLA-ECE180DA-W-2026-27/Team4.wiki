@@ -5,7 +5,7 @@ Camera depth perception (a vital part of range imaging and 3D computer vision) i
 Depth sensing can be done passively, which means that the camera relies only on ambient light without projecting any light itself on the scene. Because passive systems do not emit any light they consume a negligible amount of power. They also avoid mutual interference, an issue that comes up when multiple sensors operate in the same space.
 
 ## Stereo Vision
-One method of passive sensing is stereo vision. Stereo vision tries to mimic human binocular vision. Specifically, stereo vision aims to capture a scene with two synchronized cameras separated by a fixed distance, $b$. By measuring the horizontal shift of the scene between the left and right cameras the system reconstructs 3D geometry. 
+One method of passive sensing is stereo vision. Stereo vision tries to mimic human binocular vision. Specifically, stereo vision aims to capture a scene with two synchronized cameras separated by a fixed distance, $b$. By measuring the horizontal shift of the scene between the left and right cameras the system reconstructs 3D geometry [1]. 
 
 The three stage pipeline is as follows:
 
