@@ -19,6 +19,14 @@ From the formula it can be noticed that disparity($d$) is inversely proportional
 
 One key limitation of stereo vision is that it struggles in textureless or uniform environments (like blank walls) because it is difficult to find distinct features to match between images.
 
+https://github.com/user-attachments/assets/0e9506e3-37d0-466e-ba4d-aa0fcc38e46c
+
+**Worked Example:** Consider a calibrated stereo camera rig with a baseline $b = 0.12\text{ m}$ (120 mm) and a focal length $f = 700\text{ pixels}$. If a pedestrian's jacket produces a horizontal shift of $d = 35\text{ pixels}$ between the left and right rectified images, their distance from the camera is:
+
+$$Z = \frac{700\text{ px} \times 0.12\text{ m}}{35\text{ px}} = 2.4\text{ m}$$
+
+If the pedestrian walks away to $Z = 12\text{ m}$, the disparity shrinks to $d = 7\text{ pixels}$. Because disparity is inversely proportional to depth ($d \propto 1/Z$), differentiating with respect to $d$ reveals that depth quantization error grows quadratically with distance ($\Delta Z \approx \frac{Z^2}{f \cdot b} \Delta d$). Consequently, passive stereo provides high precision at close range but degrades rapidly at long distances unless the baseline $b$ is widened.
+
 ## Monocular Depth Estimation
 Unlike stereo vision systems monocular systems use only one RGB camera. Given the absence of a second camera the resulting 2D projection can be reached from an infinite number of object sizes and depths. There is no clean mathematical way to figure out the depth. Modern single camera systems use convolutional neural networks (CNNs) and vision transformers (ViTs) which are trained on large 3D datasets to infer depth through context (such as KITTI and NYU Depth V2) [3]. 
 
