@@ -5,20 +5,17 @@ Camera depth perception (a vital part of range imaging and 3D computer vision) i
 Depth sensing can be done passively, which means that the camera relies only on ambient light without projecting any light itself on the scene. Because passive systems do not emit any light they consume a negligible amount of power. They also avoid mutual interference, an issue that comes up when multiple sensors operate in the same space.
 
 ## Stereo Vision
-One method of passive sensing is stereo vision. Stereo vision tries to mimic human binocular vision. Specifically, stereo vision aims to capture a scene with two synchronized cameras separated by a fixed distance, *b*. By measuring the horizontal shift of the scene between the left and right cameras the system reconstructs 3D geometry. 
+One method of passive sensing is stereo vision. Stereo vision tries to mimic human binocular vision. Specifically, stereo vision aims to capture a scene with two synchronized cameras separated by a fixed distance, $b$. By measuring the horizontal shift of the scene between the left and right cameras the system reconstructs 3D geometry. 
 
 The three stage pipeline is as follows:
 
 1. Epipolar Rectification: Images captured by the camera sensor are aligned horizontally so corresponding pixels across both sensors lie on the same horizontal line ($y_L = y_R$).
 2. Disparity Estimation: The system matches identical features in the left and right image. The shift in horizontal pixels between the two views is the disparity ($d = x_L - x_R$).
-3. Triangulation: Finally, using similar triangles made up of the optical centers, image planes, and target point, depth (Z) is computed from the camera's focal length($f$), baseline ($b$), and measured disparity ($d$, in pixels).
+3. Triangulation: Finally, using similar triangles made up of the optical centers, image planes, and target point, depth ($Z$) is computed from the camera's focal length ($f$), baseline ($b$), and measured disparity ($d$, in pixels).
 
 $$Z = \frac{f \cdot b}{d}$$
 
-
-
-
-From the formula it can be noticed that disparity(d) is inversely proportional to depth. Nearby objects exhibit large horizontal shifts. 
+From the formula it can be noticed that disparity($d$) is inversely proportional to depth. Nearby objects exhibit large horizontal shifts. 
 
 One key limitation of stereo vision is that it struggles in textureless or uniform environments (like blank walls) because it is difficult to find distinct features to match between images.
 
@@ -28,8 +25,7 @@ Unlike stereo vision systems monocular systems use only one RGB camera. Given th
 Instead of solving projective geometry these neural networks infer depth by combining semantic priors with monocular cues:
 - Known Object Scale Priors: During training a network learns the physical dimensions ($H_{\text{real}}$) of common classes like a sedan ($\approx 1.5\text{ m}$ tall) or an adult pedestrian ($\approx 1.7\text{ m}$ tall). When the network detects a car taking up a bounding box of height $h$ pixels in a test frame, its features implicitly approximate the pinhole camera relation ($Z \approx f \cdot \frac{H_{\text{real}}}{h_{\text{pixels}}}$). This anchors relative depth estimates to the real world's metric scale.
 
-- Global Contextual Cues: Transformer attention layers take in scene-wide geometric cues including linear perspectives (like parallel road markings), occlusion boundaries (figuring out which surface edge overlaps another), and texture gradients (surface patterns become denser as distance increases)
-3].
+- Global Contextual Cues: Transformer attention layers take in scene-wide geometric cues including linear perspectives (like parallel road markings), occlusion boundaries (figuring out which surface edge overlaps another), and texture gradients (surface patterns become denser as distance increases) [3].
 
 # Active Depth Sensing
 
