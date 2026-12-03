@@ -15,12 +15,12 @@ The three stage pipeline is as follows:
 
 $$Z = \frac{f \cdot b}{d}$$
 
-From the formula it can be noticed that disparity($d$) is inversely proportional to depth. Nearby objects exhibit large horizontal shifts. 
+From the formula it can be noticed that disparity ($d$) is inversely proportional to depth. Nearby objects exhibit large horizontal shifts. 
 
 One key limitation of stereo vision is that it struggles in textureless or uniform environments (like blank walls) because it is difficult to find distinct features to match between images.
 
 ![image](https://github.com/user-attachments/assets/0e9506e3-37d0-466e-ba4d-aa0fcc38e46c) <br>
-*Figure 1*
+*Fig. 1: Epipolar geometry and stereo triangulation setup showing optical centers, baseline $b$, focal length $f$, disparity $d$, and target depth $Z$.*
 
 **Worked Example:** Consider a calibrated stereo camera rig with a baseline $b = 0.12\text{ m}$ (120 mm) and a focal length $f = 700\text{ pixels}$. If a pedestrian's jacket produces a horizontal shift of $d = 35\text{ pixels}$ between the left and right rectified images, their distance from the camera is:
 
@@ -52,7 +52,7 @@ In this formula $c$ is the speed of light, $t$ is the elapsed round trip time, a
 
 There are two main ways to implement a time-of-flight approach [2]. 
 - One is Direct ToF where the total round-trip time of light pulses is measured. For example, an ultra-short nanosecond laser pulse is emitted and uses Single-Photon Avalanche Diodes (SPADs) coupled with high-precision Time-to-Digital Converters (TDCs) to directly timestamp photon arrivals. dToF is great at measuring at long ranges (up to hundreds of meters) and does well to resist the effects of ambient sunlight. 
-- Another is indirect time-of-flight where a continuous amplitude-modulated light wave is emitted. Depth is then calculated by evaluating the phase shift between the waveform that was transmitted versus the waveform reflected. For example, a continuous, amplitude-modulated infrared sine wave at modulation frequency $f$ = 50 MHz (typically the frequency is in the 20-100 MHz range). Instead of timing individual photons like with dToF each pixel integrates incoming charge across multiple shutter windows to measure the phase delay ($\Delta \phi$, in radians)  between the transmitted and reflected waves. The depth is then given by $d = \frac{c \cdot \Delta \phi}{4 \pi f}$ [2].
+- Another is indirect time-of-flight where a continuous amplitude-modulated light wave is emitted. Depth is then calculated by evaluating the phase shift between the waveform that was transmitted versus the waveform reflected. For example, a continuous, amplitude-modulated infrared sine wave at modulation frequency $f = 50\text{ MHz}$ (typically the frequency is in the 20-100 MHz range). Instead of timing individual photons like with dToF each pixel integrates incoming charge across multiple shutter windows to measure the phase delay ($\Delta \phi$, in radians) between the transmitted and reflected waves. The depth is then given by $d = \frac{c \cdot \Delta \phi}{4 \pi f}$ [2].
 
 Table I summarizes the operating ranges, ambient light sensitivity, and primary trade-offs across passive and active camera depth sensing modalities.
 
@@ -70,16 +70,17 @@ Table I summarizes the operating ranges, ambient light sensitivity, and primary 
 # Post-Processing and 3D Scene Reasoning
 Getting the raw depth measurements is only the first stage in actually getting computers to "see" depth. Raw depth frames often have sensor noise. For example, "flying pixels" along sharp object boundaries, multi-path reflections, and missing values (NaN or 0) on dark surfaces. Before using the data to reason about the environment the data collected needs to be filtered and converted into structured 3D representations as illustrated in Figure 2.
 
-![image](https://github.com/user-attachments/assets/72a4b097-a5be-43df-98c2-1a3ee7a13abc) <br>*Figure 2*
+![image](https://github.com/user-attachments/assets/72a4b097-a5be-43df-98c2-1a3ee7a13abc)<br>
+*Fig. 2: 3D perception pipeline converting an RGB image into a 2D depth map tensor and a back-projected 3D point cloud.*
 
-##  Data Representations: How Computers Store 3D Data
+## Data Representations: How Computers Store 3D Data
 - **Depth Maps ($H \times W$ Tensors)**: At the lowest level, depth is stored as a 2D single-channel matrix (or PyTorch tensor) of shape $(H, W)$. Each pixel $(u, v)$ holds a 32-bit floating-point distance $Z$ in meters or a 16-bit unsigned integer in millimeters. Combining this channel with color produces a 4-channel RGB-D tensor of shape $(H, W, 4)$.
 - **Point Clouds ($N \times 3$ Arrays)**: 2D depth grids distort true 3D Euclidean distances due to perspective foreshortening. As a result, algorithms back-project each valid pixel $(u, v, Z)$ into 3D camera coordinates $(X, Y, Z)$ using the camera's intrinsic parameters. The intrinsic parameters are focal lengths $(f_x, f_y)$ and optical principal point $(c_x, c_y)$:
 
 $$X = \frac{(u - c_x) \cdot Z}{f_x}, \quad Y = \frac{(v - c_y) \cdot Z}{f_y}$$
 
 The transformation results in an unordered set of $N$ points stored as an $N \times 3$ coordinate array [4]. 
-- **Voxel grids and Triangle Meshes**: To enable fast collision checking and convolutional processing, point clouds are often "quantized" into regular 3D grids (voxels, basically a 3D version of a pixel) or connected into triangle meshes that model continuous object surfaces.
+- **Voxel Grids and Triangle Meshes**: To enable fast collision checking and convolutional processing, point clouds are often "quantized" into regular 3D grids (voxels, basically a 3D version of a pixel) or connected into triangle meshes that model continuous object surfaces.
 
 ## Filtering and Downstream Spatial Reasoning
 - **Edge-preserving filtering and depth completion**: Algorithms apply filters to smooth depth noise across flat surfaces without blurring sharp discontinuities at object edges. Missing holes caused by shiny surfaces are usually filled with neural depth-completion networks.
