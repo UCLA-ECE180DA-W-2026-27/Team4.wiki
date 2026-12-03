@@ -11,7 +11,7 @@ The three stage pipeline is as follows:
 
 1. Epipolar Rectification: Images captured by the camera sensor are aligned horizontally so corresponding pixels across both sensors lie on the same horizontal line ($y_L = y_R$).
 2. Disparity Estimation: The system matches identical features in the left and right image. The shift in horizontal pixels between the two views is the disparity ($d = x_L - x_R$).
-3. Triangulation: Finally, using similar triangles made up of the optical centers, image planes, and target point, depth (Z) is computed from the camera's focal length(f), baseline (*b*), and measured disparity (*d*, in pixels).
+3. Triangulation: Finally, using similar triangles made up of the optical centers, image planes, and target point, depth (Z) is computed from the camera's focal length($f$), baseline ($b$), and measured disparity ($d$, in pixels).
 
 $$Z = \frac{f \cdot b}{d}$$
 
@@ -26,7 +26,7 @@ One key limitation of stereo vision is that it struggles in textureless or unifo
 Unlike stereo vision systems monocular systems use only one RGB camera. Given the absence of a second camera the resulting 2D projection can be reached from an infinite number of object sizes and depths. There is no clean mathematical way to figure out the depth. Modern single camera systems use convolutional neural networks (CNNs) and vision transformers (ViTs) which are trained on large 3D datasets to infer depth through context (such as KITTI and NYU Depth V2) [3]. 
 
 Instead of solving projective geometry these neural networks infer depth by combining semantic priors with monocular cues:
-- Known Object Scale Priors: During training a network learns the physical dimensions ($H_{\text{real}}$) of common classes like a sedan ($\approx 1.5\text{ m}$ tall) or an adult pedestrian ($\approx 1.7\text{ m}$ tall). When the network detects a car taking up a bounding box of height *h* pixels in a test frame, its features implicitly approximate the pinhole camera relation ($Z \approx f \cdot \frac{H_{\text{real}}}{h_{\text{pixels}}}$). This anchors relative depth estimates to the real world's metric scale.
+- Known Object Scale Priors: During training a network learns the physical dimensions ($H_{\text{real}}$) of common classes like a sedan ($\approx 1.5\text{ m}$ tall) or an adult pedestrian ($\approx 1.7\text{ m}$ tall). When the network detects a car taking up a bounding box of height $h$ pixels in a test frame, its features implicitly approximate the pinhole camera relation ($Z \approx f \cdot \frac{H_{\text{real}}}{h_{\text{pixels}}}$). This anchors relative depth estimates to the real world's metric scale.
 
 - Global Contextual Cues: Transformer attention layers take in scene-wide geometric cues including linear perspectives (like parallel road markings), occlusion boundaries (figuring out which surface edge overlaps another), and texture gradients (surface patterns become denser as distance increases)
 3].
@@ -47,7 +47,7 @@ In this formula $c$ is the speed of light, $t$ is the elapsed round trip time, a
 
 There are two main ways to implement a time-of-flight approach [2]. 
 - One is Direct ToF where the total round-trip time of light pulses is measured. For example, an ultra-short nanosecond laser pulse is emitted and uses Single-Photon Avalanche Diodes (SPADs) coupled with high-precision Time-to-Digital Converters (TDCs) to directly timestamp photon arrivals. dToF is great at measuring at long ranges (up to hundreds of meters) and does well to resist the effects of ambient sunlight. 
-- Another is indirect time-of-flight where a continuous amplitude-modulated light wave is emitted. Depth is then calculated by evaluating the phase shift between the waveform that was transmitted versus the waveform reflected. For example, a continuous, amplitude-modulated infrared sine wave at modulation frequency *f* = 50 MHz (typically the frequency is in the 20-100 MHz range). Instead of timing individual photons like with dToF each pixel integrates incoming charge across multiple shutter windows to measure the phase delay ($\Delta \phi$, in radians)  between the transmitted and reflected waves. The depth is then given by $d = \frac{c \cdot \Delta \phi}{4 \pi f}$ [2].
+- Another is indirect time-of-flight where a continuous amplitude-modulated light wave is emitted. Depth is then calculated by evaluating the phase shift between the waveform that was transmitted versus the waveform reflected. For example, a continuous, amplitude-modulated infrared sine wave at modulation frequency $f$ = 50 MHz (typically the frequency is in the 20-100 MHz range). Instead of timing individual photons like with dToF each pixel integrates incoming charge across multiple shutter windows to measure the phase delay ($\Delta \phi$, in radians)  between the transmitted and reflected waves. The depth is then given by $d = \frac{c \cdot \Delta \phi}{4 \pi f}$ [2].
 
 # Post-Processing and 3D Scene Reasoning
 Getting the raw depth measurements is only the first stage in actually getting computers to "see" depth. Raw depth frames often have sensor noise. For example, "flying pixels" along sharp object boundaries, multi-path reflections, and missing values (NaN or 0) on dark surfaces. Before using the data to reason about the environment the data collected needs to be filtered and converted into structured 3D representations.
