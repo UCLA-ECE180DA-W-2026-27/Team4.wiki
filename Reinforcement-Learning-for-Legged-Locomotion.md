@@ -1,8 +1,8 @@
 # Introduction
 
-Animals have developed diverse forms of locomotion that enable them to navigate complex and unstructured environments. Unlike wheels, limbs allow for selective contact with the ground, enabling traversal over obstacles, stairs, and uneven terrain. Replicating these capabilities in robotic systems could expand the range of environments in which autonomous machines can operate.
+Unlike wheels, limbs allow for selective contact with the ground, enabling traversal over obstacles, stairs, and uneven terrain. Replicating these capabilities in robotic systems could expand the range of environments in which autonomous machines can operate.
 
-However, achieving locomotion in legged systems presents a substantial engineering challenge, as they must coordinate multiple joints, maintain balance, and adapt to constantly changing interactions with their surroundings. Despite recent advances, such as HONOR's humanoid robot Lightning breaking the half-marathon human record, these humanoid milestones often occur in relatively structured environments [1]. Even commercial quadrupedal robots such as Boston Dynamics’ Spot struggle in rocky terrain [2]. Achieving reliable and autonomous locomotion across diverse and dynamic environments remains a significant hurdle.
+However, achieving locomotion in legged systems presents a substantial engineering challenge, as they must coordinate multiple joints, maintain balance, and adapt to constantly changing interactions with their surroundings. Despite recent advances, such as HONOR's humanoid robot Lightning breaking the half-marathon human record, these milestones often occur in relatively structured environments [1]. Even commercial quadrupedal robots such as Boston Dynamics’ Spot struggle in rugged terrains [2]. Achieving reliable and autonomous locomotion across diverse and dynamic environments remains a significant hurdle.
 
 <p align="center">
   <img
@@ -23,7 +23,7 @@ Reinforcement learning (RL) has emerged as a powerful tool for developing robust
 
 ## Background
 
-A reinforcement learning algorithm allows a legged robot to learn through trial and error by interacting with its environment [3]. The robot selects actions from its action space, the set of possible commands it can execute, such as joint-position or motor-torque commands. Afterwards, the robot receives a reward, a quantity that evaluates its behavior based on objectives such as tracking commanded velocities, minimizing energy consumption, and maintaining a desired body orientation [4]. The goal is to maximize the expected cumulative discounted reward, defined as the sum of rewards over time with higher weight on immediate rewards [3].
+Reinforcement learning allows a legged robot to learn through trial and error by interacting with its environment [3]. The robot selects from its action space, the set of possible commands, such as joint-position or motor-torque commands. Afterwards, the robot receives a reward, a quantity that evaluates its behavior based on objectives such as tracking commanded velocities, minimizing energy consumption, and maintaining a desired body orientation [4]. The goal is to maximize the expected cumulative discounted reward, the sum of rewards over time with higher weight on immediate rewards [3].
 
 <p align="center">
   <img width="450" alt="RL diagram" src="https://github.com/user-attachments/assets/162b1fd6-a2fe-4751-8c67-a35f6fc324f8" />
@@ -31,15 +31,15 @@ A reinforcement learning algorithm allows a legged robot to learn through trial 
 <p align="center">
   <em>Figure 2. Reinforcement learning control loop for legged locomotion. Adapted from [5] and [4].</em>
 </p>
-We can state the problem as a partially observable Markov decision process (POMDP). In a Markov decision process, the next state and reward depend only on the current state and action. A POMDP accounts for the fact that the robot relies on partial, imperfect observations of its environment to obtain a state [4].
+We can state the problem as a partially observable Markov decision process (POMDP). In a Markov decision process, the next state and reward depend only on the current state and action. A POMDP accounts for the fact that the robot relies on partial, imperfect observations rather than a complete state [4].
 
-Formally, the aim is to find the policy pi that maximizes the objective function:
+Formally, the aim is to find the policy $\pi$ (a rule for selecting actions) that maximizes the objective function:
 
 $$ \max_{\pi} J(\pi) = \mathbb{E}_{\tau \sim p_{\tau}(\cdot \mid \pi)} \left[\sum_{t=0}^{\infty} \gamma^t r(s_t,a_t)\right] \qquad$$
 
-where the right side is the expected cumulative reward based on trajectories $\tau$, a sequence of observations, actions, and rewards generated as the robot executes its policy, sampled from a distribution of all possible trajectories given a policy. The $r(s, a)$ is the reward function, $s_t$ is the state at time $t$, $a_t$ is the action at time $t$, and $\gamma$ is the discount. The discount tells us how much future rewards matter compared to the immediate reward [3].
+where the right side is the expected cumulative reward based on trajectories $\tau$, or sequence of observations, actions, and rewards generated as the robot executes its policy, sampled from a distribution of all possible trajectories given a policy. The $r(s, a)$ is the reward function, $s_t$ is the state at time $t$, $a_t$ is the action at time $t$, and $\gamma$ is the discount controlling the importance of future rewards [3].
 
-There are two main types of RL algorithms, model-free and model-based RL. The next sections will talk about what they are and their pros and cons [6].
+RL algorithms can be broadly classified as model-free or model-based [6].
 
 <p align="center">
   <img
@@ -56,13 +56,13 @@ There are two main types of RL algorithms, model-free and model-based RL. The ne
 
 ## Model-Free RL
 
-When an RL algorithm is model-free, the robot does not have a model of the environment. The model should contain both a state transition, which describes how an action changed the environment’s state, and a reward function. Two major approaches are policy optimization and Q-learning [6].
+Model-free RL does not explicitly use an environment model, which consists of a state-transition function that predicts the next state given the current state and action, and a reward function. Two major approaches are policy optimization and Q-learning [6].
 
 ### Policy Optimization
 
-Policy optimization directly updates the policy to maximize expected cumulative discounted reward. Since we are directly optimizing the policy, many policy optimization algorithms are on-policy, meaning that they only learn from trajectories collected using the current policy [6]. Proximal policy optimization (PPO) maximizes a surrogate objective function, an alternative objective function that approximates the original performance objective. PPO also employs clipping to impose mathematical constraints on excessively large policy updates for greater training stability [7]. 
+Policy optimization directly updates the policy to maximize expected cumulative discounted reward. Since we are directly optimizing the policy, many policy optimization algorithms are on-policy, meaning that they only learn from trajectories collected using the current policy [6]. Proximal policy optimization (PPO) maximizes a surrogate objective function, an alternative objective function that approximates the original performance objective that enables policy improvement using previously collected experiences. PPO also employs clipping to impose mathematical constraints on excessively large policy updates for greater training stability [7]. 
 
-The original PPO paper demonstrated that clipping improved performance when a simulated humanoid was tasked to run and steer towards a changing target while undergoing external disturbances [7]. PPO has become popular because of its reliable convergence and adaptability to different neural network architectures [4].
+Schulman et al. demonstrated PPO’s applicability to locomotion by training simulated humanoids to run toward changing targets and recover from external disturbances [7]. PPO has become popular because of its reliable convergence and adaptability to different neural network architectures [4].
 
 <p align="center">
   <img width="1200" alt="PPO humanoid locomotion" src="https://github.com/user-attachments/assets/4c24b654-08ad-4e24-a657-7c42e3357cdb" />
@@ -283,7 +283,7 @@ Consider a locomotion policy developed for a Unitree Go2 quadrupedal robot equip
   <em>Table 3. Training configuration for the PPO-based locomotion policy of a Unitree Go2 equipped with a fixed robotic arm.</em>
 </p>
 
-Proportional-derivative (PD) controllers convert desired joint positions into motor torques based on joint-position errors and velocities [4]. The critic receives privileged information, including body linear velocity and terrain height measurements.
+Proportional-derivative (PD) controllers convert desired joint positions into motor torques based on joint-position errors and velocities [4]. The critic receives privileged information, meaning extra data available during training that the robot would not have otherwise in reality including body linear velocity and terrain height measurements.
 
 ## Training Design Choices
 
