@@ -33,11 +33,11 @@ Reinforcement learning allows a legged robot to learn through trial and error by
 </p>
 We can state the problem as a partially observable Markov decision process (POMDP). In a Markov decision process, the next state and reward depend only on the current state and action. A POMDP accounts for the fact that the robot relies on partial, imperfect observations rather than a complete state [4].
 
-Formally, the aim is to find the policy $\pi$ (a rule for selecting actions) that maximizes the objective function:
+Formally, the aim is to find the policy  (a rule for selecting actions) that maximizes the objective function:
 
 $$ \max_{\pi} J(\pi) = \mathbb{E}_{\tau \sim p_{\tau}(\cdot \mid \pi)} \left[\sum_{t=0}^{\infty} \gamma^t r(s_t,a_t)\right] \qquad$$
 
-where the right side is the expected cumulative reward based on trajectories $\tau$, or sequence of observations, actions, and rewards generated as the robot executes its policy, sampled from a distribution of all possible trajectories given a policy. The $r(s, a)$ is the reward function, $s_t$ is the state at time $t$, $a_t$ is the action at time $t$, and $\gamma$ is the discount controlling the importance of future rewards [3].
+where the right side is the expected cumulative reward based on trajectories , or sequence of observations, actions, and rewards generated as the robot executes its policy, sampled from a distribution of all possible trajectories given a policy. The r(s,a) is the reward function, st is the state at time t, at is the action at time t, and  is the discount controlling the importance of future rewards [3].
 
 RL algorithms can be broadly classified as model-free or model-based [6].
 
@@ -51,7 +51,7 @@ RL algorithms can be broadly classified as model-free or model-based [6].
 </p>
 
 <p align="center">
-  <em>Figure 3: Tree diagram of Model-Free and Model-based RL algorithms. From [6]</em>
+  <em>Figure 3: Tree diagram of Model-Free and Model-based RL algorithms. From [6].</em>
 </p>
 
 ## Model-Free RL
@@ -60,9 +60,9 @@ Model-free RL does not explicitly use an environment model, which consists of a 
 
 ### Policy Optimization
 
-Policy optimization directly updates the policy to maximize expected cumulative discounted reward. Since we are directly optimizing the policy, many policy optimization algorithms are on-policy, meaning that they only learn from trajectories collected using the current policy [6]. Proximal policy optimization (PPO) maximizes a surrogate objective function, an alternative objective function that approximates the original performance objective that enables policy improvement using previously collected experiences. PPO also employs clipping to impose mathematical constraints on excessively large policy updates for greater training stability [7]. 
+Policy optimization directly updates the policy to maximize expected cumulative discounted reward. Many such algorithms are on-policy, learning from experiences collected using the current policy [6]. Proximal policy optimization (PPO) maximizes a surrogate objective, an approximation of the original performance objective that enables policy improvement using prior experiences. PPO to discourage excessively large changes in action probabilities between policy updates, improving training stability [7].
 
-Schulman et al. demonstrated PPO’s applicability to locomotion by training simulated humanoids to run toward changing targets and recover from external disturbances [7]. PPO has become popular because of its reliable convergence and adaptability to different neural network architectures [4].
+Schulman et al. demonstrated PPO’s applicability to locomotion by training simulated humanoids to run toward changing targets and recover from external disturbances [7]. PPO is popular for its reliable convergence and adaptability to different neural network architectures [4].
 
 <p align="center">
   <img width="1200" alt="PPO humanoid locomotion" src="https://github.com/user-attachments/assets/4c24b654-08ad-4e24-a657-7c42e3357cdb" />
@@ -73,16 +73,14 @@ Schulman et al. demonstrated PPO’s applicability to locomotion by training sim
 
 ### Q-Learning
 
-Q-learning employs a Q-function, which predicts the expected cumulative discounted reward by taking a specific action in a specific state. The policy is indirectly obtained by selecting the action that maximizes the Q-function [6].
-
-Because of the indirect nature of obtaining a policy, Q-learning can be done off-policy, meaning that optimization can utilize experiences collected by previous policies. However, selecting an action requires taking the argmax of the Q-function, which returns the action that maximizes its value. Since most robot action spaces are continuous, there are infinitely many possible actions, making maximization computationally challenging [6].
+Q-learning employs a Q-function that estimates the expected cumulative discounted reward from taking a particular action in a given state and following a policy thereafter. The policy can be obtained indirectly by selecting the action that maximizes the Q-function [6].
+The drawback of Q-learning is that selecting an action requires taking the argmax of the Q-function, which returns the action that maximizes its value. This maximization is computationally challenging in continuous robot action spaces [6].
 
 ### Policy Optimization vs. Q-Learning
-While policy optimization generally offers greater stability and confidence in policy quality through direct optimization, Q-learning can achieve greater sample efficiency, or learning effectiveness per unit of experience by reusing experiences [6].
+Policy optimization generally offers greater training stability, while Q-learning can achieve greater sample efficiency, or learning effectiveness per unit of experience, by reusing previously collected data [6].
 
-Since Q-learning is limited by the continuous action space, if greater sample efficiency is desired, a common technique is to combine the aspect of policy optimization and Q-learning. For example, Deep Deterministic Policy Gradient (DDPG) learns both a policy and a Q-function and replaces the argmax of the Q-function with another neural network for the maximization [8].
-
-The original DDPG paper demonstrated its applicability to legged locomotion by training a simulated biped to head forward as quickly as possible with a six-dimensional action space. Discretizing each of the possible commands into just five values would result in over 10,000 candidate combinations. By directly generating continuous actions and reusing previous trajectories, DDPG learns without discretizing the action space, achieving performances on par or exceeding that of a model-based planning algorithm [8].
+Deep Deterministic Policy Gradient (DDPG) combines policy optimization and Q-learning to handle continuous actions while retaining off-policy sample efficiency. It learns a Q-function and a policy network that directly selects actions, avoiding an argmax [8].
+The original DDPG paper trained a simulated biped to move forward using a six-dimensional action space. Discretizing each command into five values would yield 15,625 combinations. DDPG avoids discretization by generating continuous actions directly. Its best-performing policies exceeded the model-based planning baseline across all three tasks in Table 1 [8].
 
 <div align="center">
 <table>
@@ -114,7 +112,7 @@ The original DDPG paper demonstrated its applicability to legged locomotion by t
 </div>
 
 <p align="center">
-  <em>Table 1. Normalized returns of DDPG and iterative Linear Quadratic Gaussian (iLQG), a model-based planning algorithm that uses known system dynamics to optimize actions. Cheetah maximizes forward velocity, HardCheetah performs the same task without stabilizing joint stiffness, and Walker2d maximizes forward velocity while maintaining bipedal balance. Returns are normalized relative to iLQG. DDPG results use low-dimensional observations across five runs. Adapted from [8].</em>
+  <em>Table 1. Normalized returns of DDPG and iterative Linear Quadratic Gaussian (iLQG), a model-based planning algorithm. Cheetah maximizes forward velocity, HardCheetah performs the same task without stabilizing joint stiffness, and Walker2d maximizes forward velocity while maintaining bipedal balance. Returns are normalized relative to iLQG. Adapted from [8].</em>
 </p>
 
 ## Model-Based RL
@@ -122,16 +120,13 @@ The original DDPG paper demonstrated its applicability to legged locomotion by t
 Model-based RL explicitly utilizes a model of the environment, which can either be provided or learned [6].
 
 ### Provided the Model
-
-A model is “provided” when the agent is given a predefined representation of the environment's dynamics. Rigid-body dynamics is one example, where interactions with the ground are described using physical parameters such as robot mass, friction coefficients, and contact stiffness. This allows the robot to predict the resulting state of the robot given its current state and action [4].
-
-One approach to utilizing a provided model is differentiable simulation, which allows the algorithm to determine how changes in policy parameters affect future states and rewards through the known dynamics of the system [4].
+Provided models give the agent a predefined representation of environment dynamics. For example, rigid-body simulations use physical parameters such as mass, friction, and contact stiffness to predict robot motion and ground interactions from the current state and action [4].
+Differentiable simulation allows the algorithm to compute how changes in policy parameters affect future states and rewards through the known dynamics [4].
 
 ### Learning the Model
 
-Learned models predict the outcomes of actions and generate synthetic experiences without requiring additional interactions with the environment. This synthetic data can be used in tandem with non-synthetic data [9].
-
-Yang et al. investigated different proportions of actual and synthetic experiences in simulated bipedal locomotion. They illustrated that combining the two types of experiences can yield the greatest normalized return even when compared to solely using real experiences, suggesting that synthetic experiences can improve policy performance beyond their potential benefits to sample efficiency. This may be because synthetic experience can sometimes better represent the behavior of the current policy depending on their relative quality [10].
+Learned models predict the outcomes of actions and generate synthetic experiences without requiring additional environmental interactions. This synthetic data can supplement non-synthetic data [9].
+Yang et al. investigated proportions of previously collected and synthetic experiences in offline RL for simulated bipedal locomotion. Figure 5 shows that combining both yielded the highest normalized return. The authors suggest synthetic experiences can better represent current policy behavior, depending on model quality [10].
 
 <p align="center">
   <img width="650" alt="Effect of synthetic training data on locomotion performance" src="https://github.com/user-attachments/assets/caa241dc-b533-41d4-9733-86f44fe2deeb" />
@@ -143,19 +138,58 @@ Yang et al. investigated different proportions of actual and synthetic experienc
 
 ### Provided vs. Learned Models
 
-While provided models typically offer relatively accurate prior physical knowledge, they can miss dynamical properties of the environment that learned models [11]. However, learned models have model bias, or errors introduced into policy optimization due to an inaccurate approximation of the environment dynamics [12]. Lastly, learned models can be more sample-efficient given that they have synthetic data [13].
+Provided models incorporate prior physical knowledge but may omit complex dynamics that learned models can capture [11]. However, inaccurate models introduce model bias, or errors in policy optimization arising from discrepancies between modeled and actual dynamics [12]. Learned models can be more sample-efficient given that they have synthetic data [13].
 
 ## Model-Free vs. Model-Based 
 
-A model grants the ability to predict the future and act accordingly. However, model inaccuracies can negatively affect policy performance. Model-free methods are typically less sample efficient but are offset by parallel simulation in environments such as NVIDIA Isaac Sim and MuJoCo XLA (MJX), simpler to program, and easier to modify. Consequently, model-free RL is often preferred [4].
+<div align="center">
+<table>
+  <tr>
+    <th>Characteristic</th>
+    <th>Model-Free RL</th>
+    <th>Model-Based RL</th>
+  </tr>
+  <tr>
+    <td>Environment model</td>
+    <td>Not explicitly used</td>
+    <td>Provided or learned</td>
+  </tr>
+  <tr>
+    <td>Sample efficiency</td>
+    <td>Generally lower</td>
+    <td>Generally higher</td>
+  </tr>
+  <tr>
+    <td>Model bias</td>
+    <td>No explicit dynamics-model bias</td>
+    <td>Sensitive to model inaccuracies</td>
+  </tr>
+  <tr>
+    <td>Implementation</td>
+    <td>Generally simpler</td>
+    <td>Requires model integration or learning</td>
+  </tr>
+  <tr>
+    <td>Locomotion training</td>
+    <td>Benefits from massively<br>parallel simulation</td>
+    <td>Can exploit predicted experiences<br>and differentiable dynamics</td>
+  </tr>
+</table>
+</div>
+
+<p align="center">
+  <em>Table 2. Comparison of model-free and model-based reinforcement learning. Adapted from [4], [6], [12], and [13].</em>
+</p>
+
+GPU-accelerated simulators such as NVIDIA Isaac Sim and MuJoCo XLA (MJX) mitigate the sample-efficiency disadvantage of model-free RL, contributing to its popularity in legged locomotion [4].
 
 ## Training Design Choices
 
-Beyond the RL structure, robustness and generalizability in locomotion are also dependent on aspects such as whether the objectives are designed correctly and how training is performed in simulation.
+Beyond algorithm selection, locomotion robustness and generalizability depend on reward design and simulation training.
 
 ### Reward Shaping
 
-Manual reward shaping involves applying domain knowledge to define reward components and their relative importance [4]. Table 2 provides a selection of common parameters utilized for designing rewards.
+Manual reward shaping uses domain knowledge to define reward components and their relative importance [4]. Table 3 lists common reward quantities in legged locomotion.
 
 <div align="center">
 <table>
@@ -215,22 +249,22 @@ Manual reward shaping involves applying domain knowledge to define reward compon
 </div>
 
 <p align="center">
-  <em>Table 2. Frequently used physical quantities used in reward shaping for legged locomotion and their intended purposes. Adapted from [4].</em>
+  <em>Table 3. Frequently used physical quantities used in reward shaping for legged locomotion and their intended purposes. Adapted from [4].</em>
 </p>
 
-The relative weights assigned to these components determine the importance of each objective. However, reward shaping can be costly and unstable, while poorly designed rewards can encourage unintended behaviors or negatively affect training performance [14].
+The weights determine the relative importance of each objective [4]. However, manual reward shaping can require extensive tuning, and poorly designed rewards can encourage unintended behaviors or impair training performance [14].
 
 ### Sim-to-Real Transfer
 
-The reality gap describes discrepancies between simulation and the physical world. A robot that walks successfully in simulation may struggle in reality because of modeling inaccuracies and unpredictable physical interactions [4].
+The reality gap refers to discrepancies between simulation and reality. A robot that walks successfully in simulation may struggle physically due to modeling inaccuracies and unpredictable interactions [4].
 
-One common method is domain randomization, where we randomize the physical characteristics of the robot or the environment, such as sensor noise, environmental alterations, and contact forces. Exposure to these variations encourages the robot to learn behaviors that remain effective under uncertain conditions [4].
+Domain randomization varies simulation parameters, such as friction, sensor noise, and robot mass. Exposure to these variations encourages the robot to learn behaviors that remain effective under uncertain conditions [4].
 
-Another approach is system identification, which constructs or refines a dynamics model using measurements from the physical system. For example, actuator modeling can account for control latency and discrepancies between commanded and actual motor torques. This is often because a motor can produce a commanded torque and perfect immediately in simulation [4], while real motors have a delay (up to tens of milliseconds) and apply inexact torques [15].
+System identification constructs or refines a dynamics model using physical measurements. For example, actuator modeling accounts for control latency and discrepancies between commanded and actual motor torques, which simplified simulations may neglect [4]. Real motors can have delays up to tens of milliseconds[15].
 
 # Training a Unitree Go2 to Walk
 
-Consider a locomotion policy developed for a Unitree Go2 quadrupedal robot equipped with a resting PiPER-H robotic arm simulated in Isaac Lab. The objective is to train the robot to track commanded linear and angular velocities while maintaining a desired body orientation. Table 3 provides more specific training details.
+Consider a locomotion policy developed for a Unitree Go2 equipped with a resting PiPER-H robotic arm. The objective is to track commanded linear and angular velocities while maintaining a desired body orientation. Table 4 provides more specific training details.
 
 <div align="center">
 <table>
@@ -280,14 +314,12 @@ Consider a locomotion policy developed for a Unitree Go2 quadrupedal robot equip
 </div>
 
 <p align="center">
-  <em>Table 3. Training configuration for the PPO-based locomotion policy of a Unitree Go2 equipped with a fixed robotic arm.</em>
+  <em>Table 4. Training configuration for the PPO-based locomotion policy of a Unitree Go2 equipped with a fixed robotic arm.</em>
 </p>
 
-Proportional-derivative (PD) controllers convert desired joint positions into motor torques based on joint-position errors and velocities [4]. The critic receives privileged information, meaning extra data available during training that the robot would not have otherwise in reality including body linear velocity and terrain height measurements.
+Proportional-derivative (PD) controllers convert joint-position targets into motor torques based on position errors and joint velocities [4]. During training, the critic, which estimates expected returns, receives privileged information unavailable to the policy, such as body linear velocity.
 
 ## Training Design Choices
-
-The reward function is a weighted sum of components that encourage velocity tracking, coordinated stepping, and stable locomotion while penalizing undesirable behaviors. Unlike conventional locomotion policies that encourage an upright posture, this implementation penalizes deviations from commanded body orientations.
 
 The reward function is a weighted sum of individual reward components:
 
@@ -295,7 +327,7 @@ $$
 r_t = \sum_{i=1}^{N} w_i r_{i,t}
 $$
 
-where $w_i$ is the weight assigned to reward component $r_{i,t}$ at timestep $t$. Table 4 lists the physical quantities used for reward shaping.
+where $w_i$ is the weight assigned to reward component $r_{i,t}$ at timestep $t$. This implementation penalizes deviations from commanded body orientations for additional flexibility. Table 5 lists the physical quantities used for reward shaping.
 
 <div align="center">
 <table>
@@ -353,10 +385,10 @@ where $w_i$ is the weight assigned to reward component $r_{i,t}$ at timestep $t$
 </div>
 
 <p align="center">
-  <em>Table 4. Reward components, corresponding weights, and intended objectives for the PPO-based locomotion policy.</em>
+  <em>Table 5. Reward components, corresponding weights, and intended objectives for the PPO-based locomotion policy.</em>
 </p>
 
-Domain randomization is applied to friction coefficients, motor strength, mass distribution, and center-of-mass location. Motor command delays and external disturbances are also introduced during training.
+Domain randomization varies friction, motor strength, mass distribution, and center-of-mass location. Motor command delays and external disturbances are also introduced.
 
 ## Results
 
@@ -382,7 +414,7 @@ Domain randomization is applied to friction coefficients, motor strength, mass d
 </div>
 
 <p align="center">
-  <em>Table 5. Tracking performance of the PPO-based locomotion policy at the end of training.</em>
+  <em>Table 6. Tracking performance of the PPO-based locomotion policy at the end of training.</em>
 </p>
 
 https://github.com/user-attachments/assets/0c4b9716-22c8-4b75-af3f-18bf7cc771bd
@@ -392,21 +424,17 @@ https://github.com/user-attachments/assets/0c4b9716-22c8-4b75-af3f-18bf7cc771bd
 </p>
 
 
-By the end of training, the simulated robot maintained balance for the full episode duration without falling. However, despite achieving stable locomotion, the policy exhibited residual tracking errors, particularly with roll tracking. This highlights the importance of training design choices such as reward shaping and observation-space design.
+The simulated robot maintained balance for the full episode without falling. However, tracking errors remained, particularly in roll, highlighting importance of training design choices such as reward shaping and observation-space design.
 
 # Future of Reinforcement Learning for Humanoid Locomotion
 
-## Mobile Manipulation
+Coordinating locomotion and manipulation (loco-manipulation) remains an open problem for general-purpose robots. Current demonstrations primarily address simple scenarios, even on quadrupeds. Performing complex tasks over extended periods remains a major research direction [4].
 
-Locomotion and manipulation are essential capabilities for general-purpose robots. Coordinating these capabilities, known as loco-manipulation, remains an open research problem. Currently, research has demonstrated success primarily in relatively simple scenarios, even on quadrupedal platforms. As a result, limbed mobile manipulation for difficult tasks over extended periods is a major research direction [4].
-
-## Safety
-
-Beyond having high performance, legged robots need to be safe. Robots should not collide with themselves or their surroundings at the risk of causing damage or harm to themselves, others, or property. Recent strategies toward improving safety in RL impose soft constraints that punish non-beneficial actions but do not prohibit them, while hard constraints define the absolute boundary for the robot’s behavior. Some others take a hybrid approach, combining RL algorithms with safety filters founded upon control-theoretic techniques [14].
+Beyond performance, legged robots must avoid harming themselves, their surroundings, or people. RL safety approaches use soft constraints that penalize undesirable actions and hard constraints that strictly limit behavior. Hybrid approaches combine RL with control-theoretic safety filters [14].
 
 # Conclusion 
 
-Reinforcement learning is a powerful tool in the repertoire of robotics engineers. Our discussion of RL is by no means comprehensive but hopefully can provide a valuable perspective on the state of RL in the present day and what to look forward to in the future development of safe, efficient, and practical legged systems.
+Reinforcement learning offers a flexible approach to developing limbed locomotion policies. Our discussion of RL is by no means comprehensive but hopefully can provide a valuable perspective on the state of RL in the present day and what to look forward to in the future development of safe, efficient, and practical legged systems.
 
 # References
 
