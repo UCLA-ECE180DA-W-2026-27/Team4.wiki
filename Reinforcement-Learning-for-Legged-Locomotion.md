@@ -31,7 +31,8 @@ Reinforcement learning allows a legged robot to learn through trial and error by
 <p align="center">
   <em>Figure 2. Reinforcement learning control loop for legged locomotion. Adapted from [4] and [5].</em>
 </p>
-We can state the problem as a partially observable Markov decision process (POMDP). In a Markov decision process, the next state and reward depend only on the current state and action. A POMDP accounts for the fact that the robot relies on partial, imperfect observations rather than a complete state [4].
+
+We can state the problem as a partially observable Markov decision process (POMDP). In a Markov decision process, the next state and reward depend only on the current state and action. A POMDP accounts for the fact that the robot relies on partial, imperfect observations rather than a complete state [4]. 
 
 Formally, the aim is to find the policy $\pi$ (a rule for selecting actions) that maximizes the objective function:
 
