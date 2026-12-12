@@ -25,13 +25,19 @@ Reinforcement learning (RL) has emerged as a powerful tool for developing robust
 
 A reinforcement learning algorithm allows a legged robot to learn through trial and error by interacting with its environment. The robot selects actions from its action space, the set of possible commands it can execute, such as joint-position or motor-torque commands. Afterwards, the robot receives a reward, a quantity that evaluates its behavior based on objectives such as tracking commanded velocities, minimizing energy consumption, and maintaining a desired body orientation. The goal is to maximize the expected cumulative discounted reward, defined as the sum of rewards over time with higher weight on immediate rewards.
 
+<p align="center">
+  <img width="450" alt="RL diagram" src="https://github.com/user-attachments/assets/162b1fd6-a2fe-4751-8c67-a35f6fc324f8" />
+</p>
+<p align="center">
+  <em>Figure 2. Reinforcement learning control loop for legged locomotion. Adapted from [X] and [Y].</em>
+</p>
 We can state the problem as a partially observable Markov decision process (POMDP). In a Markov decision process, the next state and reward depend only on the current state and action. A POMDP accounts for the fact that the robot relies on partial, imperfect observations of its environment to obtain a state.
 
 Formally, the aim is to find the policy pi that maximizes the objective function:
 
 $$ \max_{\pi} J(\pi) = \mathbb{E}_{\tau \sim p_{\tau}(\cdot \mid \pi)} \left[\sum_{t=0}^{\infty} \gamma^t r(s_t,a_t)\right] \qquad$$
 
-where the right side is the expected cumulative reward based on trajectories $\tau$ sampled from a distribution of all possible trajectories given a policy. The $r(s, a)$ is the reward function, $s_t$ is the state at time $t$, $a_t$ is the action at time $t$, and $\gamma$ is the discount. The discount tells us how much future rewards matter compared to the immediate reward.
+where the right side is the expected cumulative reward based on trajectories $\tau$, a sequence of observations, actions, and rewards generated as the robot executes its policy, sampled from a distribution of all possible trajectories given a policy. The $r(s, a)$ is the reward function, $s_t$ is the state at time $t$, $a_t$ is the action at time $t$, and $\gamma$ is the discount. The discount tells us how much future rewards matter compared to the immediate reward.
 
 Deep reinforcement learning (DRL) specifically uses neural networks as function approximators and will be the focus of our discussion from here on out. When we refer to RL, assume that we mean DRL.
 
@@ -47,7 +53,7 @@ There are two main types of RL algorithms, model-free and model-based RL. The ne
 </p>
 
 <p align="center">
-  <em>Figure 2: Tree diagram of Model-Free and Model-based RL algorithms.</em>
+  <em>Figure 3: Tree diagram of Model-Free and Model-based RL algorithms.</em>
 </p>
 
 ## Model-Free RL
@@ -60,6 +66,13 @@ Policy optimization directly updates the policy to maximize expected cumulative 
 
 The original PPO paper demonstrated that clipping improved performance when a simulated humanoid was tasked to run and steer towards a changing target while undergoing external disturbances. PPO has become popular because of its reliable convergence and adaptability to different neural network architectures.
 
+<p align="center">
+  <img width="1200" alt="PPO humanoid locomotion" src="https://github.com/user-attachments/assets/4c24b654-08ad-4e24-a657-7c42e3357cdb" />
+</p>
+<p align="center">
+  <em>Figure 4. Simulated humanoid locomotion using a policy trained with PPO. From [X].</em>
+</p>
+
 ### Q-Learning
 
 Q-learning employs a Q-function, which predicts the expected cumulative discounted reward by taking a specific action in a specific state. The policy is indirectly obtained by selecting the action that maximizes the Q-function.
@@ -71,7 +84,40 @@ While policy optimization generally offers greater stability and confidence in p
 
 Since Q-learning is limited by the continuous action space, if greater sample efficiency is desired, a common technique is to combine the aspect of policy optimization and Q-learning. For example, Deep Deterministic Policy Gradient (DDPG) learns both a policy and a Q-function and replaces the argmax of the Q-function with another neural network for the maximization.
 
-The original DDPG paper demonstrated its applicability to legged locomotion by training a simulated biped to head forward as quickly as possible with a six-dimensional action space. Discretizing each of the possible commands into just five values would result in over 10,000 candidate combinations. By directly generating continuous actions and reusing previous trajectories, DDPG learns without discretizing the action space, achieving performance exceeding that of a model-based planning algorithm.
+The original DDPG paper demonstrated its applicability to legged locomotion by training a simulated biped to head forward as quickly as possible with a six-dimensional action space. Discretizing each of the possible commands into just five values would result in over 10,000 candidate combinations. By directly generating continuous actions and reusing previous trajectories, DDPG learns without discretizing the action space, achieving performances on par or exceeding that of a model-based planning algorithm.
+
+<div align="center">
+<table>
+  <tr>
+    <th>Task</th>
+    <th>iLQG</th>
+    <th>DDPG (Average)</th>
+    <th>DDPG (Best)</th>
+  </tr>
+  <tr>
+    <td>Cheetah</td>
+    <td>1.000</td>
+    <td>0.903</td>
+    <td>1.206</td>
+  </tr>
+  <tr>
+    <td>HardCheetah</td>
+    <td>1.000</td>
+    <td>1.311</td>
+    <td>1.990</td>
+  </tr>
+  <tr>
+    <td>Walker2d (Biped)</td>
+    <td>1.000</td>
+    <td>0.705</td>
+    <td>1.573</td>
+  </tr>
+</table>
+</div>
+
+<p align="center">
+  <em>Table 1. Normalized returns of DDPG and iterative Linear Quadratic Gaussian (iLQG), a model-based planning algorithm that uses known system dynamics to optimize actions. Cheetah maximizes forward velocity, HardCheetah performs the same task without stabilizing joint stiffness, and Walker2d maximizes forward velocity while maintaining bipedal balance. Returns are normalized relative to iLQG. Adapted from [X].</em>
+</p>
 
 ## Model-Based RL
 
@@ -80,6 +126,7 @@ Model-based RL explicitly utilizes a model of the environment, which can either 
 ### Provided the Model
 
 A model is “provided” when the agent is given a predefined representation of the environment's dynamics. Rigid-body dynamics is one example, where interactions with the ground are described using physical parameters such as robot mass, friction coefficients, and contact stiffness. This allows the robot to predict the resulting state of the robot given its current state and action [X].
+
 One approach to utilizing a provided model is differentiable simulation, which allows the algorithm to determine how changes in policy parameters affect future states and rewards through the known dynamics of the system.
 
 ### Learning the Model
@@ -87,6 +134,14 @@ One approach to utilizing a provided model is differentiable simulation, which a
 Learned models predict the outcomes of actions and generate synthetic experiences without requiring additional interactions with the environment. This synthetic data can be used in tandem with non-synthetic data.
 
 Yang et al. investigated different proportions of actual and synthetic experiences in simulated bipedal locomotion. They illustrated that combining the two types of experiences can yield the greatest normalized return even when compared to solely using real experiences, suggesting that synthetic experiences can improve policy performance beyond their potential benefits to sample efficiency. This may be because synthetic experience can sometimes better represent the behavior of the current policy depending on their relative quality [X].
+
+<p align="center">
+  <img width="650" alt="Effect of synthetic training data on locomotion performance" src="https://github.com/user-attachments/assets/caa241dc-b533-41d4-9733-86f44fe2deeb" />
+</p>
+<p align="center">
+  <em>Figure 5. Effect of the proportion of synthetic training data on normalized return in the Walker2d bipedal locomotion task. Error bars represent one standard deviation. Data from [X].</em>
+</p>
+
 
 ### Provided vs. Learned Models
 
@@ -102,7 +157,70 @@ Beyond the RL structure, robustness and generalizability in locomotion are also 
 
 ### Reward Shaping
 
-Manual reward shaping involves applying domain knowledge to define reward components and their relative importance.
+Manual reward shaping involves applying domain knowledge to define reward components and their relative importance. Table 2 provides a selection of common parameters utilized for designing rewards.
+
+<div align="center">
+<table>
+  <tr>
+    <th>Category</th>
+    <th>Reward Quantity</th>
+    <th>Purpose</th>
+  </tr>
+  <tr>
+    <td rowspan="5">Body motion</td>
+    <td>Horizontal velocity error</td>
+    <td>Track commanded walking velocity</td>
+  </tr>
+  <tr>
+    <td>Yaw rate error</td>
+    <td>Track commanded turning velocity</td>
+  </tr>
+  <tr>
+    <td>Base vertical velocity</td>
+    <td>Discourage excessive vertical motion</td>
+  </tr>
+  <tr>
+    <td>Roll and pitch rate</td>
+    <td>Discourage excessive body rotation</td>
+  </tr>
+  <tr>
+    <td>z-axis deviation</td>
+    <td>Maintain an upright body orientation</td>
+  </tr>
+  <tr>
+    <td rowspan="4">Joint motion</td>
+    <td>Joint velocities</td>
+    <td>Discourage excessive joint speeds</td>
+  </tr>
+  <tr>
+    <td>Joint accelerations</td>
+    <td>Discourage abrupt joint movements</td>
+  </tr>
+  <tr>
+    <td>Joint torques</td>
+    <td>Discourage excessive actuator effort</td>
+  </tr>
+  <tr>
+    <td>Joint mechanical power</td>
+    <td>Encourage energy efficiency</td>
+  </tr>
+  <tr>
+    <td rowspan="2">Control actions</td>
+    <td>Action rate</td>
+    <td>Discourage abrupt changes in motor commands</td>
+  </tr>
+  <tr>
+    <td>Action smoothness</td>
+    <td>Encourage smooth changes in motor commands</td>
+  </tr>
+</table>
+</div>
+
+<p align="center">
+  <em>Table 2. Frequently used physical quantities used in reward shaping for legged locomotion and their intended purposes. Adapted from [X].</em>
+</p>
+
+The relative weights assigned to these components determine the importance of each objective. However, reward shaping can be costly and unstable, while poorly designed rewards can encourage unintended behaviors or negatively affect training performance.
 
 ### Sim-to-Real Transfer
 
@@ -112,38 +230,169 @@ One common method is domain randomization, where we randomize the physical chara
 
 Another approach is system identification, which constructs or refines a dynamics model using measurements from the physical system. For example, actuator modeling can account for control latency and discrepancies between commanded and actual motor torques. This is often because a motor can produce a commanded torque and perfect immediately in simulation, while real motors have a delay (up to tens of milliseconds) and apply inexact torques.
 
+# Training a Unitree Go2 to Walk
+
+Consider a locomotion policy developed for a Unitree Go2 quadrupedal robot equipped with a resting PiPER-H robotic arm simulated in Isaac Lab. The objective is to train the robot to track commanded linear and angular velocities while maintaining a desired body orientation. Table 3 provides more specific training details.
+
+<div align="center">
+<table>
+  <tr>
+    <th>Parameter</th>
+    <th>Implementation</th>
+  </tr>
+  <tr>
+    <td>RL algorithm</td>
+    <td>Proximal Policy Optimization (PPO)</td>
+  </tr>
+  <tr>
+    <td>Observation space</td>
+    <td>63-dimensional vector:<br>
+        Body angular velocity, gravity direction,<br>
+        velocity commands, joint positions and velocities,<br>
+        previous actions, commanded pitch and roll</td>
+  </tr>
+  <tr>
+    <td>Action space</td>
+    <td>12 continuous joint-position targets</td>
+  </tr>
+  <tr>
+    <td>Policy architecture</td>
+    <td>Multilayer perceptron (MLP)<br>
+        Hidden layers: 512, 256, 128 neurons</td>
+  </tr>
+  <tr>
+    <td>Training environment</td>
+    <td>NVIDIA Isaac Lab</td>
+  </tr>
+  <tr>
+    <td>Parallel environments</td>
+    <td>4,096</td>
+  </tr>
+  <tr>
+    <td>Terrain</td>
+    <td>Flat ground, rough terrain,<br>
+        slopes, boxes, and stairs</td>
+  </tr>
+  <tr>
+    <td>Training duration</td>
+    <td>10,000 iterations<br>
+        Approximately 3 hours and 40 minutes</td>
+  </tr>
+</table>
+</div>
+
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/e66f02dc-fd84-4cf1-ac6c-43847f27d214"
-       alt="Unitree G1 humanoid in Isaac Lab on rough terrain"
-       width="600" />
+  <em>Table 3. Training configuration for the PPO-based locomotion policy of a Unitree Go2 equipped with a fixed robotic arm.</em>
 </p>
-<p align="center">
-  <em>Figure 3: Unitree G1 on uneven terrain in Isaac Lab.</em>
-</p>
-
-# A Practical Implementation
-
-Consider a locomotion policy developed for a Unitree Go2 quadrupedal robot equipped with a resting PiPER-H robotic arm simulated in Isaac Lab. The objective is to train the robot to track commanded linear and angular velocities while maintaining a desired body orientation.
-
-[table]
 
 Proportional-derivative (PD) controllers convert desired joint positions into motor torques based on joint-position errors and velocities. The critic receives privileged information, including body linear velocity and terrain height measurements.
 
-## Reward shaping
+## Training Design Choices
 
-The reward function incorporates multiple objectives to encourage velocity tracking, orientation tracking, and stable locomotion.
+The reward function is a weighted sum of components that encourage velocity tracking, coordinated stepping, and stable locomotion while penalizing undesirable behaviors. Unlike conventional locomotion policies that encourage an upright posture, this implementation penalizes deviations from commanded body orientations.
 
-[table]
+The reward function is a weighted sum of individual reward components:
 
-This policy is rewarded for tracking commanded pitch and roll angles because this allows the robot to deliberately adjust its body orientation while maintaining balance.
+$$
+r_t = \sum_{i=1}^{N} w_i r_{i,t}
+$$
 
-## Domain Randomization
+where $w_i$ is the weight assigned to reward component $r_{i,t}$ at timestep $t$. Table 4 lists the physical quantities used for reward shaping.
+
+<div align="center">
+<table>
+  <tr>
+    <th>Reward Component</th>
+    <th>Weight</th>
+    <th>Purpose</th>
+  </tr>
+  <tr>
+    <td>Linear velocity tracking</td>
+    <td align="center">+2.0</td>
+    <td>Track commanded walking velocity</td>
+  </tr>
+  <tr>
+    <td>Angular velocity tracking</td>
+    <td align="center">+1.5</td>
+    <td>Track commanded turning velocity</td>
+  </tr>
+  <tr>
+    <td>Feet air time</td>
+    <td align="center">+0.25</td>
+    <td>Encourage stepping</td>
+  </tr>
+  <tr>
+    <td>Trot gait</td>
+    <td align="center">+0.5</td>
+    <td>Encourage coordinated diagonal stepping</td>
+  </tr>
+  <tr>
+    <td>Body orientation tracking</td>
+    <td align="center">−5.0</td>
+    <td>Minimize pitch and roll tracking error</td>
+  </tr>
+  <tr>
+    <td>Standing still</td>
+    <td align="center">−2.0</td>
+    <td>Discourage movement when stationary and level</td>
+  </tr>
+  <tr>
+    <td>Hip position deviation</td>
+    <td align="center">−0.2</td>
+    <td>Maintain desired hip stance</td>
+  </tr>
+  <tr>
+    <td>Torque margin</td>
+    <td align="center">−50.0</td>
+    <td>Penalize torque exceeding 80% of motor limits</td>
+  </tr>
+  <tr>
+    <td>Thigh contact</td>
+    <td align="center">−1.0</td>
+    <td>Penalize undesirable ground contact</td>
+  </tr>
+</table>
+</div>
+
+<p align="center">
+  <em>Table 4. Reward components, corresponding weights, and intended objectives for the PPO-based locomotion policy.</em>
+</p>
 
 Domain randomization is applied to friction coefficients, motor strength, mass distribution, and center-of-mass location. Motor command delays and external disturbances are also introduced during training.
 
 ## Results
 
-[table]
+<div align="center">
+<table>
+  <tr>
+    <th>Performance Metric</th>
+    <th>Result</th>
+  </tr>
+  <tr>
+    <td>Linear velocity tracking error</td>
+    <td align="center">0.17 m/s</td>
+  </tr>
+  <tr>
+    <td>Angular velocity tracking error</td>
+    <td align="center">0.22 rad/s</td>
+  </tr>
+  <tr>
+    <td>Body orientation tracking error</td>
+    <td align="center">0.14 rad (8.0°)</td>
+  </tr>
+</table>
+</div>
+
+<p align="center">
+  <em>Table 5. Tracking performance of the PPO-based locomotion policy at the end of training.</em>
+</p>
+
+https://github.com/user-attachments/assets/0c4b9716-22c8-4b75-af3f-18bf7cc771bd
+
+<p align="center">
+  <em>Video 1. Simulated locomotion using the trained PPO policy.</em>
+</p>
+
 
 By the end of training, the simulated robot maintained balance for the full episode duration without falling. However, despite achieving stable locomotion, the policy exhibited residual tracking errors, particularly with roll tracking. This highlights the importance of training design choices such as reward shaping and observation-space design.
 
