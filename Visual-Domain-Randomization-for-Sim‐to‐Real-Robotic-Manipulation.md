@@ -63,7 +63,7 @@ An **episode** represents one complete attempt at a robotic task, from its initi
 
 Although the appearance changes, the objective remains consistent: locate the cube, grasp it, and place it inside the bowl.
 
-<img width="2027" height="1093" alt="fig2_randomization_opaque" src="https://github.com/user-attachments/assets/5ce63e8c-2ef8-4ea4-b2fb-32d56f6df3a3" />
+<img width="600" height="323" alt="image" src="https://github.com/user-attachments/assets/f2b37e87-0a39-4982-b759-790a3cca3950" />
 
 *Figure 2. Comparison of visual domain randomization in simulation and data augmentation on real-world robotic observations. The simulated scenes show variations in object appearance, background textures, and lighting. Source: RL-Co research project [4].*
 
