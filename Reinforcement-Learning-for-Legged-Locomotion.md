@@ -441,8 +441,6 @@ Reinforcement learning offers a flexible approach to developing limbed locomotio
 
 # References
 
-# References
-
 [1] D. E. Béchard, “A robot ran a half marathon faster than a human. Here’s why folding laundry is still harder,” *Scientific American*, Apr. 22, 2026. [Online]. Available: https://www.scientificamerican.com/article/a-humanoid-robot-beat-the-human-half-marathon-record-at-a-beijing-race-but-what-did-it-actually-prove/
 
 [2] A. Yousefi, Z. Betta, C. T. Recchiuto, and A. Sgorbissa, “Slope-constrained global path planning for quadruped robots,” *Intelligent Service Robotics*, vol. 19, Art. no. 34, 2026. https://doi.org/10.1007/s11370-026-00696-4
