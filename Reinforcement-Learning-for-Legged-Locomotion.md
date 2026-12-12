@@ -409,20 +409,36 @@ Beyond having high performance, legged robots need to be safe. Robots should not
 Reinforcement learning is a powerful tool in the repertoire of robotics engineers. Our discussion of RL is by no means comprehensive but hopefully can provide a valuable perspective on the state of RL in the present day and what to look forward to in the future development of safe, efficient, and practical legged systems.
 
 # References
-1. https://www.scientificamerican.com/article/a-humanoid-robot-beat-the-human-half-marathon-record-at-a-beijing-race-but-what-did-it-actually-prove/
-2. https://www.channelnewsasia.com/business/robot-olympics-ends-humanoids-864-second-100m-nearly-second-faster-bolt-6343106
-3. https://www.snexplores.org/article/easy-for-you-tough-for-a-robot-artificial-intelligence
-4. https://www.wired.com/story/a-humanoid-robot-set-a-half-marathon-record-in-china/
-5. science.org/doi/pdf/10.1126/scirobotics.aed3973
-6. https://aws.amazon.com/what-is/reinforcement-learning/#amsc4--1r2yext
-7. https://journals.sagepub.com/doi/epub/10.1177/02783649241312698
-8. https://spinningup.openai.com/en/latest/spinningup/rl_intro2.html
-9. https://gradientscience.org/policy_gradients_pt3
-10. https://link.springer.com/article/10.1007/s10462-025-11451-z
-11. https://bair.berkeley.edu/blog/2019/12/12/mbpo
-12. https://arxiv.org/html/2006.16712
-13. https://drl.schwinger.dev/model-based-rl/
-14. https://arxiv.org/pdf/2605.06747
-15. https://ieeexplore.ieee.org/document/8624943
+# References
+
+1. Scientific American — https://www.scientificamerican.com/article/a-humanoid-robot-beat-the-human-half-marathon-record-at-a-beijing-race-but-what-did-it-actually-prove/
+
+2. Yousefi et al. — https://doi.org/10.1007/s11370-026-00696-4
+
+3. Gu et al. — https://doi.org/10.1126/scirobotics.aed3973
+
+4. Ha et al. — https://doi.org/10.1177/02783649241312698
+
+5. Amazon Web Services — https://aws.amazon.com/blogs/machine-learning/an-introduction-to-reinforcement-learning-with-aws-robomaker/
+
+6. OpenAI — https://spinningup.openai.com/en/latest/spinningup/rl_intro2.html
+
+7. Schulman et al. (PPO) — https://arxiv.org/abs/1707.06347
+
+8. Lillicrap et al. (DDPG) — https://arxiv.org/abs/1509.02971
+
+9. Janner et al. — https://arxiv.org/abs/1906.08253
+
+10. Yang et al. — https://proceedings.mlr.press/v162/yang22b.html
+
+11. Lee et al. — https://doi.org/10.1146/annurev-control-061523-102310
+
+12. Deisenroth and Rasmussen — https://aiweb.cs.washington.edu/research/projects/aiweb/media/papers/tmpYglIW4.pdf
+
+13. Moerland et al. — https://arxiv.org/html/2006.16712
+
+14. Bao et al. — https://doi.org/10.1007/s10462-025-11451-z
+
+15. Tan et al. — https://arxiv.org/abs/1804.10332
 
 
