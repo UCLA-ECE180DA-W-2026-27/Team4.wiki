@@ -122,7 +122,8 @@ Model-based RL explicitly utilizes a model of the environment, which can either 
 
 ### Provided the Model
 Provided models give the agent a predefined representation of the environment dynamics. For example, rigid-body simulations use physical parameters such as mass, friction, and contact stiffness to predict robot motion and ground interactions from the current state and action [4].
-Differentiable simulation allows the algorithm to compute how changes in policy parameters affect future states and rewards through the known dynamics [4].
+
+One example of a model-based approach is differentiable simulation, which allows the algorithm to compute how changes in policy parameters affect future states and rewards through the known dynamics [4].
 
 ### Learning the Model
 
